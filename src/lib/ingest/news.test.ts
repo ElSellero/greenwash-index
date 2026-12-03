@@ -51,3 +51,46 @@ it('keeps Google results when GDELT fails and exposes the failure', async () => 
   expect(decodeURIComponent(fetchMock.mock.calls[0]![0])).toContain('when:14d');
   expect(decodeURIComponent(fetchMock.mock.calls[1]![0])).toContain('private jet');
 });
+
+it('pauses only GDELT after three timeouts and probes again after cooldown', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  const start = Date.UTC(2026, 5, 9, 12);
+  vi.setSystemTime(start);
+  vi.resetModules();
+  const { fetchArticlesFor: fetchNews } = await import('./news');
+  const simulatedGdelt = vi.fn()
+    .mockRejectedValueOnce(new DOMException('Request timed out', 'TimeoutError'))
+    .mockRejectedValueOnce(new DOMException('Request timed out', 'TimeoutError'))
+    .mockRejectedValueOnce(new DOMException('Request timed out', 'TimeoutError'))
+    .mockRejectedValueOnce(new DOMException('Probe timed out', 'TimeoutError'))
+    .mockImplementation(() => new Response(JSON.stringify({ articles: [] })));
+  const fetchMock = vi.fn((url: string) => url.startsWith('https://api.gdeltproject.org/')
+    ? simulatedGdelt()
+    : new Response(rss));
+  vi.stubGlobal('fetch', fetchMock);
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  try {
+    for (let i = 0; i < 3; i++) {
+      vi.setSystemTime(start + 6_000 * i);
+      expect(await fetchNews('musk', 'Elon Musk')).toMatchObject({
+        sourcesOk: 1, sourcesDeferred: 0, errors: ['gdelt: Request timed out'],
+      });
+    }
+    vi.setSystemTime(start + 312_000 - 1);
+    const deferred = await fetchNews('musk', 'Elon Musk');
+    expect(deferred).toMatchObject({ sourcesOk: 1, sourcesDeferred: 1, errors: [] });
+    expect(deferred.articles).toHaveLength(2);
+    expect(simulatedGdelt).toHaveBeenCalledTimes(3);
+
+    vi.setSystemTime(start + 312_000);
+    expect(await fetchNews('musk', 'Elon Musk')).toMatchObject({ errors: ['gdelt: Probe timed out'] });
+    expect(await fetchNews('musk', 'Elon Musk')).toMatchObject({ sourcesOk: 1, sourcesDeferred: 1, errors: [] });
+    vi.setSystemTime(start + 612_000);
+    expect(await fetchNews('musk', 'Elon Musk')).toMatchObject({ sourcesOk: 2, sourcesDeferred: 0, errors: [] });
+    expect(simulatedGdelt).toHaveBeenCalledTimes(5);
+    expect(fetchMock.mock.calls.filter(([url]) => url.startsWith('https://news.google.com/'))).toHaveLength(7);
+  } finally {
+    warn.mockRestore();
+    vi.useRealTimers();
+  }
+});

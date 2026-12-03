@@ -336,7 +336,8 @@ export const runNewsScan = async (options: { lookbackDays?: number; budgetMs?: n
     });
     const failed = result.storageErrors > 0 || (result.persons > 0 && result.sourcesOk === 0)
       || (result.attempted > 0 && result.classificationErrors === result.attempted);
-    const status = failed ? 'failed' : result.sourceErrors || result.classificationErrors ? 'degraded' : 'ok';
+    const degraded = result.sourceErrors > 0 || result.sourcesDeferred > 0 || result.classificationErrors > 0;
+    const status = failed ? 'failed' : degraded ? 'degraded' : 'ok';
     console.info('[news] scan summary', JSON.stringify({ status, ...result }));
     return { status, ...result };
   } finally {
