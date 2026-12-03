@@ -3,7 +3,7 @@ import type { Article, NewsFetchResult } from './news';
 export type ScanPerson = { id: number; slug: string; name: string };
 export type ScanSummary = {
   persons: number; candidates: number; attempted: number; stored: number;
-  merged: number; rejected: number; seen: number; sourceErrors: number;
+  merged: number; rejected: number; seen: number; sourceErrors: number; sourcesDeferred: number;
   classificationErrors: number; storageErrors: number; sourcesOk: number;
   stopped: 'complete' | 'budget' | 'cap';
 };
@@ -24,7 +24,7 @@ export const scanPersons = async (options: {
 }): Promise<ScanSummary> => {
   const now = options.now ?? Date.now;
   const result: ScanSummary = { persons: 0, candidates: 0, attempted: 0, stored: 0,
-    merged: 0, rejected: 0, seen: 0, sourceErrors: 0, classificationErrors: 0,
+    merged: 0, rejected: 0, seen: 0, sourceErrors: 0, sourcesDeferred: 0, classificationErrors: 0,
     storageErrors: 0, sourcesOk: 0, stopped: 'complete' };
   for (const p of scanOrder(options.persons, options.lastId)) {
     // Reserve enough room for fetching, one bounded classification and persistence.
@@ -34,6 +34,7 @@ export const scanPersons = async (options: {
     result.persons++;
     const fetched = await options.fetch(p);
     result.sourceErrors += fetched.errors.length;
+    result.sourcesDeferred += fetched.sourcesDeferred;
     result.sourcesOk += fetched.sourcesOk;
     result.candidates += fetched.articles.length;
     let attempted = 0;

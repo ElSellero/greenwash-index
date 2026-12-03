@@ -9,7 +9,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.execute.mockResolvedValue({ rows: [] });
   mocks.select.mockResolvedValue([{ id: 1, name: 'One', slug: 'one' }, { id: 2, name: 'Two', slug: 'two' }]);
-  mocks.fetch.mockResolvedValue({ articles: [], sourcesOk: 2, errors: [] });
+  mocks.fetch.mockResolvedValue({ articles: [], sourcesOk: 2, sourcesDeferred: 0, errors: [] });
 });
 it('does no news work while another run holds the lease', async () => {
   expect(await runNewsScan()).toEqual({ status: 'busy' });
@@ -34,4 +34,16 @@ it('releases its lease even if reading persons fails', async () => {
   mocks.select.mockRejectedValueOnce(new Error('database unavailable'));
   await expect(runNewsScan()).rejects.toThrow('database unavailable');
   expect(dialect.sqlToQuery(mocks.execute.mock.calls.at(-1)![0]).sql).toContain('lease_owner = null');
+});
+
+it('reports deferred coverage separately and still fails when no source works', async () => {
+  const grantLease = () => mocks.execute.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] })
+    .mockResolvedValueOnce({ rows: [{ last_person_id: 0 }] });
+  grantLease();
+  mocks.fetch.mockResolvedValue({ articles: [], sourcesOk: 1, sourcesDeferred: 1, errors: [] });
+  expect(await runNewsScan()).toMatchObject({ status: 'degraded', sourceErrors: 0, sourcesDeferred: 2, sourcesOk: 2 });
+
+  grantLease();
+  mocks.fetch.mockResolvedValue({ articles: [], sourcesOk: 0, sourcesDeferred: 1, errors: ['google: HTTP 429'] });
+  expect(await runNewsScan()).toMatchObject({ status: 'failed', sourceErrors: 2, sourcesDeferred: 2, sourcesOk: 0 });
 });
