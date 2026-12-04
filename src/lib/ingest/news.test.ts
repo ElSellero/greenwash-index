@@ -94,3 +94,32 @@ it('pauses only GDELT after three timeouts and probes again after cooldown', asy
     vi.useRealTimers();
   }
 });
+
+it('requests a targeted UTC day and filters before deduplicating publisher results', async () => {
+  vi.resetModules();
+  const { fetchArticlesFor: fetchNews } = await import('./news');
+  const { parseReplayWindow } = await import('./replayWindow');
+  const window = parseReplayWindow('2026-12-03', '2026-12-03', Date.UTC(2026, 11, 4, 20))!;
+  const rssItem = (link: string, date: string) =>
+    `<item><title>Climate article</title><link>https://example.com/${link}</link><pubDate>${date}</pubDate></item>`;
+  const feed = `<rss><channel>
+    ${rssItem('shared', 'Fri, 04 Dec 2026 00:00:00 GMT')}
+    ${rssItem('last-second', 'Thu, 03 Dec 2026 23:59:59 GMT')}
+    ${rssItem('too-old', 'Wed, 02 Dec 2026 23:59:59 GMT')}
+  </channel></rss>`;
+  const fetchMock = vi.fn()
+    .mockResolvedValueOnce(new Response(feed))
+    .mockResolvedValueOnce(Response.json({
+      articles: [{ title: 'New GDELT result', url: 'https://example.com/shared', seendate: '20261203T000000Z' }],
+    }));
+  vi.stubGlobal('fetch', fetchMock);
+  const result = await fetchNews('musk', 'Elon Musk', window);
+  expect(result.articles.map(a => a.url)).toEqual([
+    'https://example.com/last-second', 'https://example.com/shared',
+  ]);
+  const [googleUrl, gdeltUrl] = fetchMock.mock.calls.map(([url]) => new URL(url));
+  expect(googleUrl?.searchParams.get('q')).toContain('after:2026-12-02 before:2026-12-04');
+  expect(gdeltUrl?.searchParams.get('startdatetime')).toBe('20261202235959');
+  expect(gdeltUrl?.searchParams.get('enddatetime')).toBe('20261204000000');
+  expect(gdeltUrl?.searchParams.has('timespan')).toBe(false);
+});

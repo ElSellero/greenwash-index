@@ -3,8 +3,23 @@ on:
   schedule:
     # Daily recent-news catch-up (last 89 days); shares a DB lease/cursor with
     # the bounded Vercel morning scan. Resume safely after failures.
-    - cron: '0 10 * * *'
-  workflow_dispatch: {}
+    # Keep one local target time year-round; avoid the top of the hour.
+    - cron: '17 11 * * *'
+      timezone: Europe/Berlin
+  workflow_dispatch:
+    inputs:
+      from:
+        description: 'First publication date (UTC, YYYY-MM-DD); leave both dates blank for a full scan'
+        type: string
+        required: false
+      through:
+        description: 'Last publication date (UTC, YYYY-MM-DD, inclusive)'
+        type: string
+        required: false
+      media_cloud:
+        description: Test Media Cloud for this replay (requires the repository secret)
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -21,7 +36,21 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - name: Catch up recent news
-        run: npm run backfill
+        run: |
+          extra=()
+          if [[ "$BACKFILL_MEDIA_CLOUD" == "true" ]]; then extra+=(--media-cloud); fi
+          if [[ -z "$BACKFILL_FROM" && -z "$BACKFILL_THROUGH" ]]; then
+            npm run backfill -- "${extra[@]}"
+          elif [[ -n "$BACKFILL_FROM" && -n "$BACKFILL_THROUGH" ]]; then
+            npm run backfill -- --from "$BACKFILL_FROM" --through "$BACKFILL_THROUGH" "${extra[@]}"
+          else
+            echo "Both publication dates are required for a targeted backfill." >&2
+            exit 1
+          fi
         env:
+          BACKFILL_FROM: ${{ github.event_name == 'workflow_dispatch' && inputs.from || '' }}
+          BACKFILL_THROUGH: ${{ github.event_name == 'workflow_dispatch' && inputs.through || '' }}
+          BACKFILL_MEDIA_CLOUD: ${{ github.event_name == 'workflow_dispatch' && inputs.media_cloud || false }}
+          MEDIA_CLOUD_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.media_cloud && secrets.MEDIA_CLOUD_API_KEY || '' }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
