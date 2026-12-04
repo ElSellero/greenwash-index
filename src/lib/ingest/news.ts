@@ -1,5 +1,7 @@
 import { XMLParser } from 'fast-xml-parser';
+import type { createMediaCloudPilot } from './mediaCloud';
 import { personNameQuery } from './personSearch';
+import type { ReplayWindow } from './replayWindow';
 
 export type Article = { title: string; url: string; publishedAt: Date };
 const validArticle = (a: Article) => Number.isFinite(a.publishedAt.getTime()) && /^https?:\/\//.test(a.url);
@@ -41,14 +43,24 @@ let nextGdeltRequest = 0;
 let gdeltBlockedUntil = 0;
 let consecutiveGdeltTimeouts = 0;
 
+const dayStamp = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+const gdeltStamp = (ms: number) => new Date(ms).toISOString().slice(0, 19).replace(/\D/g, '');
+
 export const fetchArticlesFor = async (
-  slug: string, name: string, lookbackDays = 14,
+  slug: string, name: string, period: number | ReplayWindow = 14,
+  mediaCloud?: ReturnType<typeof createMediaCloudPilot>,
 ): Promise<NewsFetchResult> => {
   const query = `${personNameQuery(slug, name)} ${CLIMATE_TERMS}`;
+  const googlePeriod = typeof period === 'number' ? `when:${period}d`
+    // These are search hints; UTC membership below is authoritative for returned items.
+    : `after:${dayStamp(period.startMs - 86_400_000)} before:${dayStamp(period.endExclusiveMs)}`;
+  const gdeltPeriod = typeof period === 'number' ? `timespan=${period}d`
+    // The provider defines start as exclusive, so include the first second of the day.
+    : `startdatetime=${gdeltStamp(period.startMs - 1000)}&enddatetime=${gdeltStamp(period.endExclusiveMs)}`;
   const result: NewsFetchResult = { articles: [], errors: [], sourcesOk: 0, sourcesDeferred: 0 };
   const sources = [
-    { name: 'google', url: `https://news.google.com/rss/search?q=${encodeURIComponent(`${query} when:${lookbackDays}d`)}&hl=en-US&gl=US&ceid=US:en` },
-    { name: 'gdelt', url: `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(query)}&mode=artlist&maxrecords=250&sort=datedesc&format=json&timespan=${lookbackDays}d` },
+    { name: 'google', url: `https://news.google.com/rss/search?q=${encodeURIComponent(`${query} ${googlePeriod}`)}&hl=en-US&gl=US&ceid=US:en` },
+    { name: 'gdelt', url: `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(query)}&mode=artlist&maxrecords=250&sort=datedesc&format=json&${gdeltPeriod}` },
   ];
   for (const source of sources) {
     const isGdelt = source.name === 'gdelt';
@@ -92,9 +104,32 @@ export const fetchArticlesFor = async (
       console.warn(`[news:${slug}] ${error}`);
     }
   }
+  if (mediaCloud && typeof period !== 'number') {
+    try {
+      const extra = await mediaCloud(`${personNameQuery(slug, name)} AND ${CLIMATE_TERMS}`,
+        dayStamp(period.startMs), dayStamp(period.endExclusiveMs - 1));
+      if (!extra) result.sourcesDeferred++;
+      else {
+        result.articles.push(...extra.articles);
+        result.sourcesOk++;
+        if (extra.truncated) console.warn(`[news:${slug}] Media Cloud page limit reached`);
+      }
+    } catch (error) {
+      const message = `media-cloud: ${error instanceof Error ? error.message : 'request failed'}`;
+      result.errors.push(message);
+      console.warn(`[news:${slug}] ${message}`);
+    }
+  }
   const now = Date.now();
-  result.articles = dedupeArticles(result.articles)
-    .filter(a => a.publishedAt.getTime() >= now - lookbackDays * 86_400_000 && a.publishedAt.getTime() <= now)
+  result.articles = typeof period === 'number'
+    ? dedupeArticles(result.articles)
+      .filter(a => a.publishedAt.getTime() >= now - period * 86_400_000 && a.publishedAt.getTime() <= now)
+    // Filter first so an out-of-window copy won't hide an in-window copy of the same URL.
+    : dedupeArticles(result.articles.filter(a => {
+      const ms = a.publishedAt.getTime();
+      return ms >= period.startMs && ms < period.endExclusiveMs;
+    }));
+  result.articles = result.articles
     .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
   return result;
 };

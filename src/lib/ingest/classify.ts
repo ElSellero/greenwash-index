@@ -13,6 +13,8 @@ import {
 import { dedupDecision } from './dedup';
 import { hasForeignScript, translateToEnglish } from './translate';
 import { CONFIG } from '@/config';
+import type { ReplayWindow } from './replayWindow';
+import { createMediaCloudPilot } from './mediaCloud';
 import { scanPersons, type ScanPerson, type ArticleOutcome } from './scan';
 
 export const classificationSchema = z.object({
@@ -309,7 +311,9 @@ export const processNewsArticle = async (p: ScanPerson, article: Article): Promi
 /** Durable cursor and expiring singleton lease shared by daily and catch-up runs.
  * Additive, idempotent bootstrap also supports existing deployments without a migration runner.
  */
-export const runNewsScan = async (options: { lookbackDays?: number; budgetMs?: number; cap?: number } = {}) => {
+export const runNewsScan = async (options: { lookbackDays?: number; replayWindow?: ReplayWindow; mediaCloudApiKey?: string; budgetMs?: number; cap?: number } = {}) => {
+  const mediaCloud = options.replayWindow && options.mediaCloudApiKey
+    ? createMediaCloudPilot(options.mediaCloudApiKey) : undefined;
   const budgetMs = options.budgetMs ?? 240_000;
   const deadline = Date.now() + budgetMs;
   const owner = randomUUID();
@@ -328,10 +332,11 @@ export const runNewsScan = async (options: { lookbackDays?: number; budgetMs?: n
       lastId: Number(lease.rows[0]!.last_person_id),
       cap: options.cap ?? maxClassificationsPerRun(), deadline, perPerson: 3,
       checkpoint: async id => {
+        if (options.replayWindow) return; // A targeted replay must not move the ordinary scan cursor.
         await db.execute(sql`update news_scan_state set last_person_id = ${id}
           where id = 1 and lease_owner = ${owner}`);
       },
-      fetch: p => fetchArticlesFor(p.slug, p.name, options.lookbackDays ?? 14),
+      fetch: p => fetchArticlesFor(p.slug, p.name, options.replayWindow ?? options.lookbackDays ?? 14, mediaCloud),
       process: processNewsArticle,
     });
     const failed = result.storageErrors > 0 || (result.persons > 0 && result.sourcesOk === 0)
