@@ -1,1 +1,34 @@
-bmFtZTogbmV3cy1zb3VyY2UtYXVkaXQKb246CiAgd29ya2Zsb3dfZGlzcGF0Y2g6CiAgICBpbnB1dHM6CiAgICAgIGZyb206CiAgICAgICAgZGVzY3JpcHRpb246IEZpcnN0IGNvbXBsZXRlZCBVVEMgcHVibGljYXRpb24gZGF0ZSAoWVlZWS1NTS1ERCkKICAgICAgICByZXF1aXJlZDogdHJ1ZQogICAgICAgIHR5cGU6IHN0cmluZwogICAgICB0aHJvdWdoOgogICAgICAgIGRlc2NyaXB0aW9uOiBMYXN0IGNvbXBsZXRlZCBVVEMgcHVibGljYXRpb24gZGF0ZSAoWVlZWS1NTS1ERCwgaW5jbHVzaXZlKQogICAgICAgIHJlcXVpcmVkOiB0cnVlCiAgICAgICAgdHlwZTogc3RyaW5nCnBlcm1pc3Npb25zOgogIGNvbnRlbnRzOiByZWFkCmNvbmN1cnJlbmN5OgogICMgU2VwYXJhdGUgZ3JvdXAgc28gYW4gYXVkaXQgY2Fubm90IGNhbmNlbCBhIHF1ZXVlZCBwcm9kdWN0aW9uIGJhY2tmaWxsLgogIGdyb3VwOiBuZXdzLXNvdXJjZS1hdWRpdAogIGNhbmNlbC1pbi1wcm9ncmVzczogZmFsc2UKam9iczoKICBhdWRpdDoKICAgIHJ1bnMtb246IHVidW50dS1sYXRlc3QKICAgIHRpbWVvdXQtbWludXRlczogNjUKICAgIHN0ZXBzOgogICAgICAtIHVzZXM6IGFjdGlvbnMvY2hlY2tvdXRAdjcKICAgICAgLSB1c2VzOiBhY3Rpb25zL3NldHVwLW5vZGVAdjYKICAgICAgICB3aXRoOiB7IG5vZGUtdmVyc2lvbjogMjQsIGNhY2hlOiBucG0gfQogICAgICAtIHJ1bjogbnBtIGNpCiAgICAgIC0gbmFtZTogQ29tcGFyZSBuZXdzIHNvdXJjZXMgd2l0aG91dCB0b3VjaGluZyB0aGUgZGF0YWJhc2UKICAgICAgICBydW46IC4vbm9kZV9tb2R1bGVzLy5iaW4vdHN4IHNjcmlwdHMvbmV3cy1zb3VyY2UtYXVkaXQudHMgLS1mcm9tICIkQVVESVRfRlJPTSIgLS10aHJvdWdoICIkQVVESVRfVEhST1VHSCIKICAgICAgICBlbnY6CiAgICAgICAgICBBVURJVF9GUk9NOiAke3sgaW5wdXRzLmZyb20gfX0KICAgICAgICAgIEFVRElUX1RIUk9VR0g6ICR7eyBpbnB1dHMudGhyb3VnaCB9fQogICAgICAgICAgTUVESUFfQ0xPVURfQVBJX0tFWTogJHt7IHNlY3JldHMuTUVESUFfQ0xPVURfQVBJX0tFWSB9fQogICAgICAgICAgR09PR0xFX0dFTkVSQVRJVkVfQUlfQVBJX0tFWTogJHt7IHNlY3JldHMuR09PR0xFX0dFTkVSQVRJVkVfQUlfQVBJX0tFWSB9fQo=
+name: news-source-audit
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: First completed UTC publication date (YYYY-MM-DD)
+        required: true
+        type: string
+      through:
+        description: Last completed UTC publication date (YYYY-MM-DD, inclusive)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  # Separate group so an audit cannot cancel a queued production backfill.
+  group: news-source-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: Compare news sources without touching the database
+        run: ./node_modules/.bin/tsx scripts/news-source-audit.ts --from "$AUDIT_FROM" --through "$AUDIT_THROUGH"
+        env:
+          AUDIT_FROM: ${{ inputs.from }}
+          AUDIT_THROUGH: ${{ inputs.through }}
+          MEDIA_CLOUD_API_KEY: ${{ secrets.MEDIA_CLOUD_API_KEY }}
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
