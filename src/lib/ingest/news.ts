@@ -1,1 +1,160 @@
-aW1wb3J0IHsgWE1MUGFyc2VyIH0gZnJvbSAnZmFzdC14bWwtcGFyc2VyJzsKaW1wb3J0IHR5cGUgeyBjcmVhdGVNZWRpYUNsb3VkUGlsb3QgfSBmcm9tICcuL21lZGlhQ2xvdWQnOwppbXBvcnQgeyBwZXJzb25OYW1lUXVlcnkgfSBmcm9tICcuL3BlcnNvblNlYXJjaCc7CmltcG9ydCB0eXBlIHsgUmVwbGF5V2luZG93IH0gZnJvbSAnLi9yZXBsYXlXaW5kb3cnOwoKZXhwb3J0IHR5cGUgQXJ0aWNsZSA9IHsgdGl0bGU6IHN0cmluZzsgdXJsOiBzdHJpbmc7IHB1Ymxpc2hlZEF0OiBEYXRlIH07CmV4cG9ydCB0eXBlIE5ld3NTb3VyY2UgPSAnZ29vZ2xlJyB8ICdnZGVsdCcgfCAnbWVkaWEtY2xvdWQnOwpleHBvcnQgdHlwZSBOZXdzT2JzZXJ2YXRpb24gPQogIHwgeyBzb3VyY2U6IE5ld3NTb3VyY2U7IHN0YXR1czogJ29rJzsgYXJ0aWNsZXM6IEFydGljbGVbXTsgdHJ1bmNhdGVkOiBib29sZWFuIH0KICB8IHsgc291cmNlOiBOZXdzU291cmNlOyBzdGF0dXM6ICdlcnJvcicgfCAnZGVmZXJyZWQnIH07CmNvbnN0IHZhbGlkQXJ0aWNsZSA9IChhOiBBcnRpY2xlKSA9PiBOdW1iZXIuaXNGaW5pdGUoYS5wdWJsaXNoZWRBdC5nZXRUaW1lKCkpICYmIC9eaHR0cHM/OlwvXC8vLnRlc3QoYS51cmwpOwoKZXhwb3J0IGNvbnN0IHBhcnNlR29vZ2xlTmV3c1JzcyA9ICh4bWw6IHN0cmluZyk6IEFydGljbGVbXSA9PiB7CiAgY29uc3QgZG9jID0gbmV3IFhNTFBhcnNlcigpLnBhcnNlKHhtbCk7CiAgaWYgKCFkb2M/LnJzcz8uY2hhbm5lbCkgdGhyb3cgbmV3IEVycm9yKCdJbnZhbGlkIEdvb2dsZSBOZXdzIFJTUyByZXNwb25zZScpOwogIGNvbnN0IGl0ZW1zID0gZG9jLnJzcy5jaGFubmVsLml0ZW07CiAgY29uc3QgbGlzdCA9IEFycmF5LmlzQXJyYXkoaXRlbXMpID8gaXRlbXMgOiBpdGVtcyA/IFtpdGVtc10gOiBbXTsKICByZXR1cm4gbGlzdC5maWx0ZXIoKGk6IFJlY29yZDxzdHJpbmcsIHVua25vd24+KSA9PiB0eXBlb2YgaS5saW5rID09PSAnc3RyaW5nJyAmJiB0eXBlb2YgaS50aXRsZSA9PT0gJ3N0cmluZycpCiAgICAubWFwKChpOiB7IHRpdGxlOiBzdHJpbmc7IGxpbms6IHN0cmluZzsgcHViRGF0ZT86IHN0cmluZyB9KSA9PiAoewogICAgICB0aXRsZTogaS50aXRsZSwgdXJsOiBpLmxpbmssIHB1Ymxpc2hlZEF0OiBuZXcgRGF0ZShpLnB1YkRhdGUgPz8gJycpLAogICAgfSkpLmZpbHRlcih2YWxpZEFydGljbGUpOwp9OwoKZXhwb3J0IGNvbnN0IHBhcnNlR2RlbHQgPSAoanNvbjogdW5rbm93bik6IEFydGljbGVbXSA9PiB7CiAgaWYgKCFqc29uIHx8IHR5cGVvZiBqc29uICE9PSAnb2JqZWN0JyB8fCAhQXJyYXkuaXNBcnJheSgoanNvbiBhcyB7IGFydGljbGVzPzogdW5rbm93biB9KS5hcnRpY2xlcykpIHsKICAgIHRocm93IG5ldyBFcnJvcignSW52YWxpZCBHREVMVCByZXNwb25zZScpOwogIH0KICByZXR1cm4gKGpzb24gYXMgeyBhcnRpY2xlczogUmVjb3JkPHN0cmluZywgdW5rbm93bj5bXSB9KS5hcnRpY2xlcwogICAgLmZpbHRlcihhID0+IGEgJiYgdHlwZW9mIGEudGl0bGUgPT09ICdzdHJpbmcnICYmIHR5cGVvZiBhLnVybCA9PT0gJ3N0cmluZycpCiAgICAubWFwKGEgPT4gKHsKICAgICAgdGl0bGU6IGEudGl0bGUgYXMgc3RyaW5nLCB1cmw6IGEudXJsIGFzIHN0cmluZywKICAgICAgcHVibGlzaGVkQXQ6IG5ldyBEYXRlKHR5cGVvZiBhLnNlZW5kYXRlID09PSAnc3RyaW5nJwogICAgICAgID8gYS5zZWVuZGF0ZS5yZXBsYWNlKC9eKFxkezR9KShcZHsyfSkoXGR7Mn0pVChcZHsyfSkoXGR7Mn0pKFxkezJ9KVo/JC8sICckMS0kMi0kM1QkNDokNTokNlonKSA6ICcnKSwKICAgIH0pKS5maWx0ZXIodmFsaWRBcnRpY2xlKTsKfTsKCmV4cG9ydCBjb25zdCBkZWR1cGVBcnRpY2xlcyA9IChhcnRpY2xlczogQXJ0aWNsZVtdKTogQXJ0aWNsZVtdID0+IHsKICBjb25zdCBzZWVuID0gbmV3IFNldDxzdHJpbmc+KCk7CiAgcmV0dXJuIGFydGljbGVzLmZpbHRlcihhID0+IHNlZW4uaGFzKGEudXJsKSA/IGZhbHNlIDogKHNlZW4uYWRkKGEudXJsKSwgdHJ1ZSkpOwp9OwoKY29uc3QgQ0xJTUFURV9URVJNUyA9ICcoY2xpbWF0ZSBPUiBlbWlzc2lvbnMgT1Igc3VzdGFpbmFiaWxpdHkgT1IgInByaXZhdGUgamV0IiBPUiB5YWNodCBPUiBkb25hdGlvbiknOwpleHBvcnQgdHlwZSBOZXdzRmV0Y2hSZXN1bHQgPSB7IGFydGljbGVzOiBBcnRpY2xlW107IGVycm9yczogc3RyaW5nW107IHNvdXJjZXNPazogbnVtYmVyOyBzb3VyY2VzRGVmZXJyZWQ6IG51bWJlciB9Owpjb25zdCBHREVMVF9USU1FT1VUX0xJTUlUID0gMzsKY29uc3QgR0RFTFRfQ09PTERPV05fTVMgPSA1ICogNjBfMDAwOwpsZXQgbmV4dEdkZWx0UmVxdWVzdCA9IDA7CmxldCBnZGVsdEJsb2NrZWRVbnRpbCA9IDA7CmxldCBjb25zZWN1dGl2ZUdkZWx0VGltZW91dHMgPSAwOwoKY29uc3QgZGF5U3RhbXAgPSAobXM6IG51bWJlcikgPT4gbmV3IERhdGUobXMpLnRvSVNPU3RyaW5nKCkuc2xpY2UoMCwgMTApOwpjb25zdCBnZGVsdFN0YW1wID0gKG1zOiBudW1iZXIpID0+IG5ldyBEYXRlKG1zKS50b0lTT1N0cmluZygpLnNsaWNlKDAsIDE5KS5yZXBsYWNlKC9cRC9nLCAnJyk7CgpleHBvcnQgY29uc3QgZmV0Y2hBcnRpY2xlc0ZvciA9IGFzeW5jICgKICBzbHVnOiBzdHJpbmcsIG5hbWU6IHN0cmluZywgcGVyaW9kOiBudW1iZXIgfCBSZXBsYXlXaW5kb3cgPSAxNCwKICBtZWRpYUNsb3VkPzogUmV0dXJuVHlwZTx0eXBlb2YgY3JlYXRlTWVkaWFDbG91ZFBpbG90PiwKICBvYnNlcnZlPzogKG9ic2VydmF0aW9uOiBOZXdzT2JzZXJ2YXRpb24pID0+IHZvaWQsCik6IFByb21pc2U8TmV3c0ZldGNoUmVzdWx0PiA9PiB7CiAgY29uc3QgcXVlcnkgPSBgJHtwZXJzb25OYW1lUXVlcnkoc2x1ZywgbmFtZSl9ICR7Q0xJTUFURV9URVJNU31gOwogIGNvbnN0IGdvb2dsZVBlcmlvZCA9IHR5cGVvZiBwZXJpb2QgPT09ICdudW1iZXInID8gYHdoZW46JHtwZXJpb2R9ZGAKICAgIC8vIFRoZXNlIGFyZSBzZWFyY2ggaGludHM7IFVUQyBtZW1iZXJzaGlwIGJlbG93IGlzIGF1dGhvcml0YXRpdmUgZm9yIHJldHVybmVkIGl0ZW1zLgogICAgOiBgYWZ0ZXI6JHtkYXlTdGFtcChwZXJpb2Quc3RhcnRNcyAtIDg2XzQwMF8wMDApfSBiZWZvcmU6JHtkYXlTdGFtcChwZXJpb2QuZW5kRXhjbHVzaXZlTXMpfWA7CiAgY29uc3QgZ2RlbHRQZXJpb2QgPSB0eXBlb2YgcGVyaW9kID09PSAnbnVtYmVyJyA/IGB0aW1lc3Bhbj0ke3BlcmlvZH1kYAogICAgLy8gVGhlIHByb3ZpZGVyIGRlZmluZXMgc3RhcnQgYXMgZXhjbHVzaXZlLCBzbyBpbmNsdWRlIHRoZSBmaXJzdCBzZWNvbmQgb2YgdGhlIGRheS4KICAgIDogYHN0YXJ0ZGF0ZXRpbWU9JHtnZGVsdFN0YW1wKHBlcmlvZC5zdGFydE1zIC0gMTAwMCl9JmVuZGRhdGV0aW1lPSR7Z2RlbHRTdGFtcChwZXJpb2QuZW5kRXhjbHVzaXZlTXMpfWA7CiAgY29uc3QgcmVzdWx0OiBOZXdzRmV0Y2hSZXN1bHQgPSB7IGFydGljbGVzOiBbXSwgZXJyb3JzOiBbXSwgc291cmNlc09rOiAwLCBzb3VyY2VzRGVmZXJyZWQ6IDAgfTsKICBjb25zdCBvYnNlcnZhdGlvbnM6IE5ld3NPYnNlcnZhdGlvbltdIHwgdW5kZWZpbmVkID0gb2JzZXJ2ZSA/IFtdIDogdW5kZWZpbmVkOwogIGNvbnN0IHNvdXJjZXMgPSBbCiAgICB7IG5hbWU6ICdnb29nbGUnLCB1cmw6IGBodHRwczovL25ld3MuZ29vZ2xlLmNvbS9yc3Mvc2VhcmNoP3E9JHtlbmNvZGVVUklDb21wb25lbnQoYCR7cXVlcnl9ICR7Z29vZ2xlUGVyaW9kfWApfSZobD1lbi1VUyZnbD1VUyZjZWlkPVVTOmVuYCB9LAogICAgeyBuYW1lOiAnZ2RlbHQnLCB1cmw6IGBodHRwczovL2FwaS5nZGVsdHByb2plY3Qub3JnL2FwaS92Mi9kb2MvZG9jP3F1ZXJ5PSR7ZW5jb2RlVVJJQ29tcG9uZW50KHF1ZXJ5KX0mbW9kZT1hcnRsaXN0Jm1heHJlY29yZHM9MjUwJnNvcnQ9ZGF0ZWRlc2MmZm9ybWF0PWpzb24mJHtnZGVsdFBlcmlvZH1gIH0sCiAgXSBhcyBjb25zdDsKICBmb3IgKGNvbnN0IHNvdXJjZSBvZiBzb3VyY2VzKSB7CiAgICBjb25zdCBpc0dkZWx0ID0gc291cmNlLm5hbWUgPT09ICdnZGVsdCc7CiAgICBpZiAoaXNHZGVsdCkgewogICAgICBjb25zdCB3YWl0TXMgPSBuZXh0R2RlbHRSZXF1ZXN0IC0gRGF0ZS5ub3coKTsKICAgICAgaWYgKERhdGUubm93KCkgPj0gZ2RlbHRCbG9ja2VkVW50aWwgJiYgd2FpdE1zID4gMCkgewogICAgICAgIGF3YWl0IG5ldyBQcm9taXNlKHIgPT4gc2V0VGltZW91dChyLCB3YWl0TXMpKTsKICAgICAgfQogICAgICBpZiAoRGF0ZS5ub3coKSA8IGdkZWx0QmxvY2tlZFVudGlsKSB7CiAgICAgICAgcmVzdWx0LnNvdXJjZXNEZWZlcnJlZCsrOwogICAgICAgIG9ic2VydmF0aW9ucz8ucHVzaCh7IHNvdXJjZTogc291cmNlLm5hbWUsIHN0YXR1czogJ2RlZmVycmVkJyB9KTsKICAgICAgICBjb250aW51ZTsKICAgICAgfQogICAgICBuZXh0R2RlbHRSZXF1ZXN0ID0gRGF0ZS5ub3coKSArIDZfMDAwOwogICAgfQogICAgY29uc3Qgc2lnbmFsID0gQWJvcnRTaWduYWwudGltZW91dCgxMF8wMDApOwogICAgdHJ5IHsKICAgICAgY29uc3QgcmVzID0gYXdhaXQgZmV0Y2goc291cmNlLnVybCwgeyBzaWduYWwgfSk7CiAgICAgIGlmIChpc0dkZWx0ICYmIHJlcy5zdGF0dXMgPT09IDQyOSkgewogICAgICAgIGNvbnN0IHJldHJ5QWZ0ZXIgPSByZXMuaGVhZGVycy5nZXQoJ3JldHJ5LWFmdGVyJyk7CiAgICAgICAgY29uc3Qgc2Vjb25kcyA9IE51bWJlcihyZXRyeUFmdGVyKTsKICAgICAgICBjb25zdCByZXRyeUF0ID0gcmV0cnlBZnRlciAmJiAhTnVtYmVyLmlzRmluaXRlKHNlY29uZHMpID8gRGF0ZS5wYXJzZShyZXRyeUFmdGVyKSA6IERhdGUubm93KCkgKyBzZWNvbmRzICogMTAwMDsKICAgICAgICBnZGVsdEJsb2NrZWRVbnRpbCA9IE1hdGgubWF4KERhdGUubm93KCkgKyBHREVMVF9DT09MRE9XTl9NUywgTnVtYmVyLmlzRmluaXRlKHJldHJ5QXQpID8gcmV0cnlBdCA6IDApOwogICAgICB9CiAgICAgIGlmICghcmVzLm9rKSB0aHJvdyBuZXcgRXJyb3IoYEhUVFAgJHtyZXMuc3RhdHVzfWApOwogICAgICBjb25zdCBhcnRpY2xlcyA9IGlzR2RlbHQgPyBwYXJzZUdkZWx0KGF3YWl0IHJlcy5qc29uKCkpIDogcGFyc2VHb29nbGVOZXdzUnNzKGF3YWl0IHJlcy50ZXh0KCkpOwogICAgICByZXN1bHQuYXJ0aWNsZXMucHVzaCguLi5hcnRpY2xlcyk7CiAgICAgIG9ic2VydmF0aW9ucz8ucHVzaCh7IHNvdXJjZTogc291cmNlLm5hbWUsIHN0YXR1czogJ29rJywgYXJ0aWNsZXMsIHRydW5jYXRlZDogaXNHZGVsdCAmJiBhcnRpY2xlcy5sZW5ndGggPj0gMjUwIH0pOwogICAgICBpZiAoaXNHZGVsdCkgY29uc2VjdXRpdmVHZGVsdFRpbWVvdXRzID0gMDsKICAgICAgcmVzdWx0LnNvdXJjZXNPaysrOwogICAgfSBjYXRjaCAoZXJyKSB7CiAgICAgIGlmIChpc0dkZWx0KSB7CiAgICAgICAgLy8gUmVzcG9uc2UtYm9keSByZWFkcyBtYXkgcmVqZWN0IHdpdGggQWJvcnRFcnJvciBldmVuIHRob3VnaCB0aGUgZGVhZGxpbmUgZXhwaXJlZC4KICAgICAgICBjb25zdCB0aW1lZE91dCA9IHNpZ25hbC5yZWFzb24/Lm5hbWUgPT09ICdUaW1lb3V0RXJyb3InIHx8IChlcnIgaW5zdGFuY2VvZiBFcnJvciAmJiBlcnIubmFtZSA9PT0gJ1RpbWVvdXRFcnJvcicpOwogICAgICAgIGlmICh0aW1lZE91dCkgY29uc2VjdXRpdmVHZGVsdFRpbWVvdXRzKys7CiAgICAgICAgZWxzZSBjb25zZWN1dGl2ZUdkZWx0VGltZW91dHMgPSAwOwogICAgICAgIGlmIChjb25zZWN1dGl2ZUdkZWx0VGltZW91dHMgPj0gR0RFTFRfVElNRU9VVF9MSU1JVCkgewogICAgICAgICAgZ2RlbHRCbG9ja2VkVW50aWwgPSBNYXRoLm1heChnZGVsdEJsb2NrZWRVbnRpbCwgRGF0ZS5ub3coKSArIEdERUxUX0NPT0xET1dOX01TKTsKICAgICAgICAgIGNvbnNvbGUud2FybignW25ld3NdIEdERUxUIHBhdXNlZCBmb3IgZml2ZSBtaW51dGVzIGFmdGVyIHJlcGVhdGVkIHRpbWVvdXRzJyk7CiAgICAgICAgfQogICAgICB9CiAgICAgIGNvbnN0IGVycm9yID0gYCR7c291cmNlLm5hbWV9OiAke2VyciBpbnN0YW5jZW9mIEVycm9yID8gZXJyLm1lc3NhZ2UgOiAncmVxdWVzdCBmYWlsZWQnfWA7CiAgICAgIHJlc3VsdC5lcnJvcnMucHVzaChlcnJvcik7CiAgICAgIG9ic2VydmF0aW9ucz8ucHVzaCh7IHNvdXJjZTogc291cmNlLm5hbWUsIHN0YXR1czogJ2Vycm9yJyB9KTsKICAgICAgY29uc29sZS53YXJuKGBbbmV3czoke3NsdWd9XSAke2Vycm9yfWApOwogICAgfQogIH0KICBpZiAobWVkaWFDbG91ZCAmJiB0eXBlb2YgcGVyaW9kICE9PSAnbnVtYmVyJykgewogICAgdHJ5IHsKICAgICAgY29uc3QgZXh0cmEgPSBhd2FpdCBtZWRpYUNsb3VkKGAke3BlcnNvbk5hbWVRdWVyeShzbHVnLCBuYW1lKX0gQU5EICR7Q0xJTUFURV9URVJNU31gLAogICAgICAgIGRheVN0YW1wKHBlcmlvZC5zdGFydE1zKSwgZGF5U3RhbXAocGVyaW9kLmVuZEV4Y2x1c2l2ZU1zIC0gMSkpOwogICAgICBpZiAoIWV4dHJhKSB7CiAgICAgICAgcmVzdWx0LnNvdXJjZXNEZWZlcnJlZCsrOwogICAgICAgIG9ic2VydmF0aW9ucz8ucHVzaCh7IHNvdXJjZTogJ21lZGlhLWNsb3VkJywgc3RhdHVzOiAnZGVmZXJyZWQnIH0pOwogICAgICB9CiAgICAgIGVsc2UgewogICAgICAgIHJlc3VsdC5hcnRpY2xlcy5wdXNoKC4uLmV4dHJhLmFydGljbGVzKTsKICAgICAgICBvYnNlcnZhdGlvbnM/LnB1c2goeyBzb3VyY2U6ICdtZWRpYS1jbG91ZCcsIHN0YXR1czogJ29rJywgYXJ0aWNsZXM6IGV4dHJhLmFydGljbGVzLCB0cnVuY2F0ZWQ6IGV4dHJhLnRydW5jYXRlZCB9KTsKICAgICAgICByZXN1bHQuc291cmNlc09rKys7CiAgICAgICAgaWYgKGV4dHJhLnRydW5jYXRlZCkgY29uc29sZS53YXJuKGBbbmV3czoke3NsdWd9XSBNZWRpYSBDbG91ZCBwYWdlIGxpbWl0IHJlYWNoZWRgKTsKICAgICAgfQogICAgfSBjYXRjaCAoZXJyb3IpIHsKICAgICAgY29uc3QgbWVzc2FnZSA9IGBtZWRpYS1jbG91ZDogJHtlcnJvciBpbnN0YW5jZW9mIEVycm9yID8gZXJyb3IubWVzc2FnZSA6ICdyZXF1ZXN0IGZhaWxlZCd9YDsKICAgICAgcmVzdWx0LmVycm9ycy5wdXNoKG1lc3NhZ2UpOwogICAgICBvYnNlcnZhdGlvbnM/LnB1c2goeyBzb3VyY2U6ICdtZWRpYS1jbG91ZCcsIHN0YXR1czogJ2Vycm9yJyB9KTsKICAgICAgY29uc29sZS53YXJuKGBbbmV3czoke3NsdWd9XSAke21lc3NhZ2V9YCk7CiAgICB9CiAgfQogIGNvbnN0IG5vdyA9IERhdGUubm93KCk7CiAgcmVzdWx0LmFydGljbGVzID0gdHlwZW9mIHBlcmlvZCA9PT0gJ251bWJlcicKICAgID8gZGVkdXBlQXJ0aWNsZXMocmVzdWx0LmFydGljbGVzKQogICAgICAuZmlsdGVyKGEgPT4gYS5wdWJsaXNoZWRBdC5nZXRUaW1lKCkgPj0gbm93IC0gcGVyaW9kICogODZfNDAwXzAwMCAmJiBhLnB1Ymxpc2hlZEF0LmdldFRpbWUoKSA8PSBub3cpCiAgICAvLyBGaWx0ZXIgZmlyc3Qgc28gYW4gb3V0LW9mLXdpbmRvdyBjb3B5IHdvbid0IGhpZGUgYW4gaW4td2luZG93IGNvcHkgb2YgdGhlIHNhbWUgVVJMLgogICAgOiBkZWR1cGVBcnRpY2xlcyhyZXN1bHQuYXJ0aWNsZXMuZmlsdGVyKGEgPT4gewogICAgICBjb25zdCBtcyA9IGEucHVibGlzaGVkQXQuZ2V0VGltZSgpOwogICAgICByZXR1cm4gbXMgPj0gcGVyaW9kLnN0YXJ0TXMgJiYgbXMgPCBwZXJpb2QuZW5kRXhjbHVzaXZlTXM7CiAgICB9KSk7CiAgcmVzdWx0LmFydGljbGVzID0gcmVzdWx0LmFydGljbGVzCiAgICAuc29ydCgoYSwgYikgPT4gYi5wdWJsaXNoZWRBdC5nZXRUaW1lKCkgLSBhLnB1Ymxpc2hlZEF0LmdldFRpbWUoKSk7CiAgZm9yIChjb25zdCBvYnNlcnZhdGlvbiBvZiBvYnNlcnZhdGlvbnMgPz8gW10pIHsKICAgIGlmIChvYnNlcnZhdGlvbi5zdGF0dXMgIT09ICdvaycpIG9ic2VydmU/LihvYnNlcnZhdGlvbik7CiAgICBlbHNlIG9ic2VydmU/Lih7CiAgICAgIC4uLm9ic2VydmF0aW9uLCBhcnRpY2xlczogb2JzZXJ2YXRpb24uYXJ0aWNsZXMuZmlsdGVyKGEgPT4gewogICAgICAgIGNvbnN0IG1zID0gYS5wdWJsaXNoZWRBdC5nZXRUaW1lKCk7CiAgICAgICAgcmV0dXJuIHR5cGVvZiBwZXJpb2QgPT09ICdudW1iZXInID8gbXMgPj0gbm93IC0gcGVyaW9kICogODZfNDAwXzAwMCAmJiBtcyA8PSBub3cKICAgICAgICAgIDogbXMgPj0gcGVyaW9kLnN0YXJ0TXMgJiYgbXMgPCBwZXJpb2QuZW5kRXhjbHVzaXZlTXM7CiAgICAgIH0pLAogICAgfSk7CiAgfQogIHJldHVybiByZXN1bHQ7Cn07Cg==
+import { XMLParser } from 'fast-xml-parser';
+import type { createMediaCloudPilot } from './mediaCloud';
+import { personNameQuery } from './personSearch';
+import type { ReplayWindow } from './replayWindow';
+
+export type Article = { title: string; url: string; publishedAt: Date };
+export type NewsSource = 'google' | 'gdelt' | 'media-cloud';
+export type NewsObservation =
+  | { source: NewsSource; status: 'ok'; articles: Article[]; truncated: boolean }
+  | { source: NewsSource; status: 'error' | 'deferred' };
+const validArticle = (a: Article) => Number.isFinite(a.publishedAt.getTime()) && /^https?:\/\//.test(a.url);
+
+export const parseGoogleNewsRss = (xml: string): Article[] => {
+  const doc = new XMLParser().parse(xml);
+  if (!doc?.rss?.channel) throw new Error('Invalid Google News RSS response');
+  const items = doc.rss.channel.item;
+  const list = Array.isArray(items) ? items : items ? [items] : [];
+  return list.filter((i: Record<string, unknown>) => typeof i.link === 'string' && typeof i.title === 'string')
+    .map((i: { title: string; link: string; pubDate?: string }) => ({
+      title: i.title, url: i.link, publishedAt: new Date(i.pubDate ?? ''),
+    })).filter(validArticle);
+};
+
+export const parseGdelt = (json: unknown): Article[] => {
+  if (!json || typeof json !== 'object' || !Array.isArray((json as { articles?: unknown }).articles)) {
+    throw new Error('Invalid GDELT response');
+  }
+  return (json as { articles: Record<string, unknown>[] }).articles
+    .filter(a => a && typeof a.title === 'string' && typeof a.url === 'string')
+    .map(a => ({
+      title: a.title as string, url: a.url as string,
+      publishedAt: new Date(typeof a.seendate === 'string'
+        ? a.seendate.replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z?$/, '$1-$2-$3T$4:$5:$6Z') : ''),
+    })).filter(validArticle);
+};
+
+export const dedupeArticles = (articles: Article[]): Article[] => {
+  const seen = new Set<string>();
+  return articles.filter(a => seen.has(a.url) ? false : (seen.add(a.url), true));
+};
+
+const CLIMATE_TERMS = '(climate OR emissions OR sustainability OR "private jet" OR yacht OR donation)';
+export type NewsFetchResult = { articles: Article[]; errors: string[]; sourcesOk: number; sourcesDeferred: number };
+const GDELT_TIMEOUT_LIMIT = 3;
+const GDELT_COOLDOWN_MS = 5 * 60_000;
+let nextGdeltRequest = 0;
+let gdeltBlockedUntil = 0;
+let consecutiveGdeltTimeouts = 0;
+
+const dayStamp = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+const gdeltStamp = (ms: number) => new Date(ms).toISOString().slice(0, 19).replace(/\D/g, '');
+
+export const fetchArticlesFor = async (
+  slug: string, name: string, period: number | ReplayWindow = 14,
+  mediaCloud?: ReturnType<typeof createMediaCloudPilot>,
+  observe?: (observation: NewsObservation) => void,
+): Promise<NewsFetchResult> => {
+  const query = `${personNameQuery(slug, name)} ${CLIMATE_TERMS}`;
+  const googlePeriod = typeof period === 'number' ? `when:${period}d`
+    // These are search hints; UTC membership below is authoritative for returned items.
+    : `after:${dayStamp(period.startMs - 86_400_000)} before:${dayStamp(period.endExclusiveMs)}`;
+  const gdeltPeriod = typeof period === 'number' ? `timespan=${period}d`
+    // The provider defines start as exclusive, so include the first second of the day.
+    : `startdatetime=${gdeltStamp(period.startMs - 1000)}&enddatetime=${gdeltStamp(period.endExclusiveMs)}`;
+  const result: NewsFetchResult = { articles: [], errors: [], sourcesOk: 0, sourcesDeferred: 0 };
+  const observations: NewsObservation[] | undefined = observe ? [] : undefined;
+  const sources = [
+    { name: 'google', url: `https://news.google.com/rss/search?q=${encodeURIComponent(`${query} ${googlePeriod}`)}&hl=en-US&gl=US&ceid=US:en` },
+    { name: 'gdelt', url: `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(query)}&mode=artlist&maxrecords=250&sort=datedesc&format=json&${gdeltPeriod}` },
+  ] as const;
+  for (const source of sources) {
+    const isGdelt = source.name === 'gdelt';
+    if (isGdelt) {
+      const waitMs = nextGdeltRequest - Date.now();
+      if (Date.now() >= gdeltBlockedUntil && waitMs > 0) {
+        await new Promise(r => setTimeout(r, waitMs));
+      }
+      if (Date.now() < gdeltBlockedUntil) {
+        result.sourcesDeferred++;
+        observations?.push({ source: source.name, status: 'deferred' });
+        continue;
+      }
+      nextGdeltRequest = Date.now() + 6_000;
+    }
+    const signal = AbortSignal.timeout(10_000);
+    try {
+      const res = await fetch(source.url, { signal });
+      if (isGdelt && res.status === 429) {
+        const retryAfter = res.headers.get('retry-after');
+        const seconds = Number(retryAfter);
+        const retryAt = retryAfter && !Number.isFinite(seconds) ? Date.parse(retryAfter) : Date.now() + seconds * 1000;
+        gdeltBlockedUntil = Math.max(Date.now() + GDELT_COOLDOWN_MS, Number.isFinite(retryAt) ? retryAt : 0);
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const articles = isGdelt ? parseGdelt(await res.json()) : parseGoogleNewsRss(await res.text());
+      result.articles.push(...articles);
+      observations?.push({ source: source.name, status: 'ok', articles, truncated: isGdelt && articles.length >= 250 });
+      if (isGdelt) consecutiveGdeltTimeouts = 0;
+      result.sourcesOk++;
+    } catch (err) {
+      if (isGdelt) {
+        // Response-body reads may reject with AbortError even though the deadline expired.
+        const timedOut = signal.reason?.name === 'TimeoutError' || (err instanceof Error && err.name === 'TimeoutError');
+        if (timedOut) consecutiveGdeltTimeouts++;
+        else consecutiveGdeltTimeouts = 0;
+        if (consecutiveGdeltTimeouts >= GDELT_TIMEOUT_LIMIT) {
+          gdeltBlockedUntil = Math.max(gdeltBlockedUntil, Date.now() + GDELT_COOLDOWN_MS);
+          console.warn('[news] GDELT paused for five minutes after repeated timeouts');
+        }
+      }
+      const error = `${source.name}: ${err instanceof Error ? err.message : 'request failed'}`;
+      result.errors.push(error);
+      observations?.push({ source: source.name, status: 'error' });
+      console.warn(`[news:${slug}] ${error}`);
+    }
+  }
+  if (mediaCloud && typeof period !== 'number') {
+    try {
+      const extra = await mediaCloud(`${personNameQuery(slug, name)} AND ${CLIMATE_TERMS}`,
+        dayStamp(period.startMs), dayStamp(period.endExclusiveMs - 1));
+      if (!extra) {
+        result.sourcesDeferred++;
+        observations?.push({ source: 'media-cloud', status: 'deferred' });
+      }
+      else {
+        result.articles.push(...extra.articles);
+        observations?.push({ source: 'media-cloud', status: 'ok', articles: extra.articles, truncated: extra.truncated });
+        result.sourcesOk++;
+        if (extra.truncated) console.warn(`[news:${slug}] Media Cloud page limit reached`);
+      }
+    } catch (error) {
+      const message = `media-cloud: ${error instanceof Error ? error.message : 'request failed'}`;
+      result.errors.push(message);
+      observations?.push({ source: 'media-cloud', status: 'error' });
+      console.warn(`[news:${slug}] ${message}`);
+    }
+  }
+  const now = Date.now();
+  result.articles = typeof period === 'number'
+    ? dedupeArticles(result.articles)
+      .filter(a => a.publishedAt.getTime() >= now - period * 86_400_000 && a.publishedAt.getTime() <= now)
+    // Filter first so an out-of-window copy won't hide an in-window copy of the same URL.
+    : dedupeArticles(result.articles.filter(a => {
+      const ms = a.publishedAt.getTime();
+      return ms >= period.startMs && ms < period.endExclusiveMs;
+    }));
+  result.articles = result.articles
+    .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
+  for (const observation of observations ?? []) {
+    if (observation.status !== 'ok') observe?.(observation);
+    else observe?.({
+      ...observation, articles: observation.articles.filter(a => {
+        const ms = a.publishedAt.getTime();
+        return typeof period === 'number' ? ms >= now - period * 86_400_000 && ms <= now
+          : ms >= period.startMs && ms < period.endExclusiveMs;
+      }),
+    });
+  }
+  return result;
+};
