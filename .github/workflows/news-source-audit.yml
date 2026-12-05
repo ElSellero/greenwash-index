@@ -26,7 +26,7 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - name: Compare news sources without touching the database
-        run: ./node_modules/.bin/tsx scripts/news-source-audit.ts --from "$AUDIT_FROM" --through "$AUDIT_THROUGH"
+        run: node --import tsx scripts/news-source-audit.ts --from "$AUDIT_FROM" --through "$AUDIT_THROUGH"
         env:
           AUDIT_FROM: ${{ inputs.from }}
           AUDIT_THROUGH: ${{ inputs.through }}
