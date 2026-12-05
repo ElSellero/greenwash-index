@@ -134,3 +134,22 @@ it('requests a targeted UTC day and filters before deduplicating publisher resul
   expect(gdeltUrl?.searchParams.get('enddatetime')).toBe('20261204000000');
   expect(gdeltUrl?.searchParams.has('timespan')).toBe(false);
 });
+
+it('does not contact Google or GDELT during the one-source supplement', async () => {
+  const fetchMock = vi.fn();
+  vi.stubGlobal('fetch', fetchMock);
+  const window = { startMs: Date.UTC(2026, 10, 24), endExclusiveMs: Date.UTC(2026, 10, 25) };
+  const mkArticle = (url: string, publishedAt: Date) => ({ title: 'Climate test', url, publishedAt });
+  const pilot = vi.fn(async () => ({
+    articles: [mkArticle('https://example.com/in', new Date(window.startMs)),
+      mkArticle('https://example.com/out', new Date(window.endExclusiveMs))],
+    requests: 1, truncated: false,
+  }));
+  const outcome = await fetchArticlesFor('musk', 'Elon Musk', window, pilot, undefined, { mediaCloudOnly: true });
+  expect(fetchMock).not.toHaveBeenCalled();
+  expect(pilot).toHaveBeenCalledWith(expect.stringContaining('AND'), '2026-11-24', '2026-11-24');
+  expect(outcome).toMatchObject({ sourcesOk: 1, sourcesDeferred: 0, errors: [] });
+  expect(outcome.articles.map(a => a.url)).toEqual(['https://example.com/in']);
+  await expect(fetchArticlesFor('musk', 'Elon Musk', window, undefined, undefined, { mediaCloudOnly: true }))
+    .rejects.toThrow('requires a client');
+});

@@ -32,3 +32,16 @@ sample sizes and compare several non-overlapping windows before changing daily
 sources. Zero comparable subjects means no valid coverage comparison, not zero
 additional stories. Do not equate aggregate source overlap with events added to
 the index.
+
+## Daily Media Cloud supplement
+
+After the scheduled primary backfill succeeds, a separate step queries Media
+Cloud for the previous completed UTC day, using the existing per-request
+pacing and shared database lease. It uses the ordinary evidence and deduplication
+rules, but it does not fetch the same Google News or GDELT results again, or
+advance the primary cursor. The primary 89-day scan, time zone and trigger
+remain unchanged. The supplement is bounded to 40 minutes and 60 classification
+attempts; a failed supplement warns without retrying a successful primary run.
+Its separate scan summary is the evidence of what actually ran and wrote, not
+the overall workflow color. Set Actions variable `NEWS_MEDIA_CLOUD_DAILY` to
+`off` to disable the supplement without changing the existing backfill.

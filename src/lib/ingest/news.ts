@@ -54,7 +54,11 @@ export const fetchArticlesFor = async (
   slug: string, name: string, period: number | ReplayWindow = 14,
   mediaCloud?: ReturnType<typeof createMediaCloudPilot>,
   observe?: (observation: NewsObservation) => void,
+  { mediaCloudOnly = false }: { mediaCloudOnly?: boolean } = {},
 ): Promise<NewsFetchResult> => {
+  if (mediaCloudOnly && (!mediaCloud || typeof period === 'number')) {
+    throw new Error('A Media Cloud-only scan requires a client and bounded dates.');
+  }
   const query = `${personNameQuery(slug, name)} ${CLIMATE_TERMS}`;
   const googlePeriod = typeof period === 'number' ? `when:${period}d`
     // These are search hints; UTC membership below is authoritative for returned items.
@@ -68,7 +72,7 @@ export const fetchArticlesFor = async (
     { name: 'google', url: `https://news.google.com/rss/search?q=${encodeURIComponent(`${query} ${googlePeriod}`)}&hl=en-US&gl=US&ceid=US:en` },
     { name: 'gdelt', url: `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(query)}&mode=artlist&maxrecords=250&sort=datedesc&format=json&${gdeltPeriod}` },
   ] as const;
-  for (const source of sources) {
+  for (const source of mediaCloudOnly ? [] : sources) {
     const isGdelt = source.name === 'gdelt';
     if (isGdelt) {
       const waitMs = nextGdeltRequest - Date.now();

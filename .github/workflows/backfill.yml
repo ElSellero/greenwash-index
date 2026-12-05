@@ -29,13 +29,14 @@ concurrency:
 jobs:
   backfill:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 105
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - name: Catch up recent news
+        timeout-minutes: 60
         run: |
           extra=()
           if [[ "$BACKFILL_MEDIA_CLOUD" == "true" ]]; then extra+=(--media-cloud); fi
@@ -54,3 +55,16 @@ jobs:
           MEDIA_CLOUD_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.media_cloud && secrets.MEDIA_CLOUD_API_KEY || '' }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
+      - name: Supplement the previous UTC day with Media Cloud
+        id: media_cloud
+        if: ${{ github.event_name == 'schedule' && vars.NEWS_MEDIA_CLOUD_DAILY != 'off' }}
+        timeout-minutes: 43
+        continue-on-error: true
+        run: node --import tsx scripts/backfill.ts --daily-media-cloud
+        env:
+          MEDIA_CLOUD_API_KEY: ${{ secrets.MEDIA_CLOUD_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
+      - name: Report an unsuccessful Media Cloud supplement
+        if: ${{ !cancelled() && steps.media_cloud.outcome == 'failure' }}
+        run: echo "::warning title=Media Cloud supplement unsuccessful::The primary backfill result is unaffected. Check the Media Cloud step for its own outcome."

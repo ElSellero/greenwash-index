@@ -89,3 +89,26 @@ it('requires explicit dates and a secret before enabling the Media Cloud pilot',
   await runBackfill([]);
   expect(runNewsScan).toHaveBeenLastCalledWith({ lookbackDays: 89, budgetMs: 3_000_000, cap: 150 });
 });
+
+it('isolates the daily supplement to the previous complete UTC day with a smaller budget', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2027-01-01T10:17:00Z'));
+  vi.stubEnv('MEDIA_CLOUD_API_KEY', 'example-test-key');
+  vi.spyOn(console, 'log').mockImplementation(() => {});
+  runNewsScan.mockResolvedValue({ status: 'ok' });
+  const { runBackfill } = await import('./backfill-runner');
+  await runBackfill(['--daily-media-cloud']);
+  expect(runNewsScan).toHaveBeenCalledWith({
+    replayWindow: { startMs: Date.UTC(2026, 11, 31), endExclusiveMs: Date.UTC(2027, 0, 1) },
+    mediaCloudApiKey: 'example-test-key', mediaCloudOnly: true, budgetMs: 2_400_000, cap: 60,
+  });
+});
+
+it('fails closed without credentials or with conflicting replay options', async () => {
+  vi.stubEnv('MEDIA_CLOUD_API_KEY', '');
+  const { runBackfill } = await import('./backfill-runner');
+  await expect(runBackfill(['--daily-media-cloud'])).rejects.toThrow('MEDIA_CLOUD_API_KEY');
+  await expect(runBackfill(['--daily-media-cloud', '--from', '2026-11-24']))
+    .rejects.toThrow('cannot be combined');
+  expect(runNewsScan).not.toHaveBeenCalled();
+});
