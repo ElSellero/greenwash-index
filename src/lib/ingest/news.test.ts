@@ -1,1 +1,136 @@
-aW1wb3J0IHsgYWZ0ZXJFYWNoLCBkZXNjcmliZSwgZXhwZWN0LCBpdCwgdmkgfSBmcm9tICd2aXRlc3QnOwppbXBvcnQgeyBwYXJzZUdvb2dsZU5ld3NSc3MsIHBhcnNlR2RlbHQsIGRlZHVwZUFydGljbGVzLCBmZXRjaEFydGljbGVzRm9yIH0gZnJvbSAnQC9saWIvaW5nZXN0L25ld3MnOwoKY29uc3QgcnNzID0gYDw/eG1sIHZlcnNpb249IjEuMCI/Pjxyc3M+PGNoYW5uZWw+CjxpdGVtPjx0aXRsZT5NdXNrIHNwZWFrcyBvbiBjbGltYXRlPC90aXRsZT48bGluaz5odHRwczovL2V4YW1wbGUuY29tL2E8L2xpbms+PHB1YkRhdGU+VHVlLCAwOSBKdW4gMjAyNiAxMDowMDowMCBHTVQ8L3B1YkRhdGU+PHNvdXJjZSB1cmw9Imh0dHBzOi8vZXhhbXBsZS5jb20iPkV4YW1wbGU8L3NvdXJjZT48L2l0ZW0+CjxpdGVtPjx0aXRsZT5TZWNvbmQgaXRlbTwvdGl0bGU+PGxpbms+aHR0cHM6Ly9leGFtcGxlLmNvbS9iPC9saW5rPjxwdWJEYXRlPk1vbiwgMDggSnVuIDIwMjYgMTA6MDA6MDAgR01UPC9wdWJEYXRlPjwvaXRlbT4KPC9jaGFubmVsPjwvcnNzPmA7CgpkZXNjcmliZSgncGFyc2VHb29nbGVOZXdzUnNzJywgKCkgPT4gewogIGl0KCdleHRyYWN0cyB0aXRsZS91cmwvZGF0ZScsICgpID0+IHsKICAgIGNvbnN0IGl0ZW1zID0gcGFyc2VHb29nbGVOZXdzUnNzKHJzcyk7CiAgICBleHBlY3QoaXRlbXMpLnRvSGF2ZUxlbmd0aCgyKTsKICAgIGV4cGVjdChpdGVtc1swXSkudG9NYXRjaE9iamVjdCh7IHRpdGxlOiAnTXVzayBzcGVha3Mgb24gY2xpbWF0ZScsIHVybDogJ2h0dHBzOi8vZXhhbXBsZS5jb20vYScgfSk7CiAgICBleHBlY3QoaXRlbXNbMF0hLnB1Ymxpc2hlZEF0LmdldFVUQ0RhdGUoKSkudG9CZSg5KTsKICB9KTsKICBpdCgncmVwb3J0cyBtYWxmb3JtZWQgZmVlZHMgaW5zdGVhZCBvZiB0cmVhdGluZyB0aGVtIGFzIGVtcHR5JywgKCkgPT4gewogICAgZXhwZWN0KCgpID0+IHBhcnNlR29vZ2xlTmV3c1Jzcygnbm90IHhtbCBhdCBhbGwnKSkudG9UaHJvdygpOwogIH0pOwp9KTsKCmRlc2NyaWJlKCdwYXJzZUdkZWx0JywgKCkgPT4gewogIGl0KCdtYXBzIGFydGljbGVzJywgKCkgPT4gewogICAgY29uc3QganNvbiA9IHsgYXJ0aWNsZXM6IFt7IHRpdGxlOiAnVCcsIHVybDogJ2h0dHBzOi8veC5jb20vMScsIHNlZW5kYXRlOiAnMjAyNjA2MDlUMTAwMDAwWicgfV0gfTsKICAgIGV4cGVjdChwYXJzZUdkZWx0KGpzb24pWzBdKS50b01hdGNoT2JqZWN0KHsgdGl0bGU6ICdUJywgdXJsOiAnaHR0cHM6Ly94LmNvbS8xJyB9KTsKICB9KTsKfSk7CgpkZXNjcmliZSgnZGVkdXBlQXJ0aWNsZXMnLCAoKSA9PiB7CiAgaXQoJ2Ryb3BzIGR1cGxpY2F0ZSBVUkxzJywgKCkgPT4gewogICAgY29uc3QgYSA9IHsgdGl0bGU6ICdhJywgdXJsOiAnaHR0cHM6Ly94LmNvbS8xJywgcHVibGlzaGVkQXQ6IG5ldyBEYXRlKCkgfTsKICAgIGV4cGVjdChkZWR1cGVBcnRpY2xlcyhbYSwgeyAuLi5hLCB0aXRsZTogJ2InIH1dKSkudG9IYXZlTGVuZ3RoKDEpOwogIH0pOwp9KTsKCgphZnRlckVhY2goKCkgPT4gdmkudW5zdHViQWxsR2xvYmFscygpKTsKaXQoJ3JlamVjdHMgaW52YWxpZC9taXNzaW5nIGRhdGVzIHJhdGhlciB0aGFuIGludmVudGluZyBmcmVzaCBwdWJsaWNhdGlvbiBkYXRlcycsICgpID0+IHsKICBleHBlY3QocGFyc2VHb29nbGVOZXdzUnNzKCc8cnNzPjxjaGFubmVsPjxpdGVtPjx0aXRsZT5UPC90aXRsZT48bGluaz5odHRwczovL2V4YW1wbGUuY29tPC9saW5rPjxwdWJEYXRlPmJhZDwvcHViRGF0ZT48L2l0ZW0+PC9jaGFubmVsPjwvcnNzPicpKS50b0VxdWFsKFtdKTsKICBleHBlY3QocGFyc2VHZGVsdCh7IGFydGljbGVzOiBbeyB0aXRsZTogJ1QnLCB1cmw6ICdodHRwczovL2V4YW1wbGUuY29tJyB9XSB9KSkudG9FcXVhbChbXSk7CiAgZXhwZWN0KCgpID0+IHBhcnNlR2RlbHQoeyBlcnJvcjogJ3JhdGUgbGltaXRlZCcgfSkpLnRvVGhyb3coKTsKfSk7Cml0KCdrZWVwcyBHb29nbGUgcmVzdWx0cyB3aGVuIEdERUxUIGZhaWxzIGFuZCBleHBvc2VzIHRoZSBmYWlsdXJlJywgYXN5bmMgKCkgPT4gewogIGNvbnN0IHRvZGF5ID0gbmV3IERhdGUoKS50b1VUQ1N0cmluZygpOwogIGNvbnN0IGZldGNoTW9jayA9IHZpLmZuKCkubW9ja1Jlc29sdmVkVmFsdWVPbmNlKG5ldyBSZXNwb25zZShyc3MucmVwbGFjZUFsbCgnVHVlLCAwOSBKdW4gMjAyNiAxMDowMDowMCBHTVQnLCB0b2RheSkpKQogICAgLm1vY2tSZXNvbHZlZFZhbHVlT25jZShuZXcgUmVzcG9uc2UoJ3JhdGUgbGltaXRlZCcsIHsgc3RhdHVzOiA0MjkgfSkpOwogIHZpLnN0dWJHbG9iYWwoJ2ZldGNoJywgZmV0Y2hNb2NrKTsKICBjb25zdCByZXN1bHQgPSBhd2FpdCBmZXRjaEFydGljbGVzRm9yKCdtdXNrJywgJ0Vsb24gTXVzaycpOwogIGV4cGVjdChyZXN1bHQuYXJ0aWNsZXMpLnRvSGF2ZUxlbmd0aCgxKTsKICBleHBlY3QocmVzdWx0LnNvdXJjZXNPaykudG9CZSgxKTsKICBleHBlY3QocmVzdWx0LmVycm9ycykudG9FcXVhbChbJ2dkZWx0OiBIVFRQIDQyOSddKTsKICBleHBlY3QoZGVjb2RlVVJJQ29tcG9uZW50KGZldGNoTW9jay5tb2NrLmNhbGxzWzBdIVswXSkpLnRvQ29udGFpbignd2hlbjoxNGQnKTsKICBleHBlY3QoZGVjb2RlVVJJQ29tcG9uZW50KGZldGNoTW9jay5tb2NrLmNhbGxzWzFdIVswXSkpLnRvQ29udGFpbigncHJpdmF0ZSBqZXQnKTsKfSk7CgppdCgncGF1c2VzIG9ubHkgR0RFTFQgYWZ0ZXIgdGhyZWUgdGltZW91dHMgYW5kIHByb2JlcyBhZ2FpbiBhZnRlciBjb29sZG93bicsIGFzeW5jICgpID0+IHsKICB2aS51c2VGYWtlVGltZXJzKHsgdG9GYWtlOiBbJ0RhdGUnXSB9KTsKICBjb25zdCBzdGFydCA9IERhdGUuVVRDKDIwMjYsIDUsIDksIDEyKTsKICB2aS5zZXRTeXN0ZW1UaW1lKHN0YXJ0KTsKICB2aS5yZXNldE1vZHVsZXMoKTsKICBjb25zdCB7IGZldGNoQXJ0aWNsZXNGb3I6IGZldGNoTmV3cyB9ID0gYXdhaXQgaW1wb3J0KCcuL25ld3MnKTsKICBjb25zdCBzaW11bGF0ZWRHZGVsdCA9IHZpLmZuKCkKICAgIC5tb2NrUmVqZWN0ZWRWYWx1ZU9uY2UobmV3IERPTUV4Y2VwdGlvbignUmVxdWVzdCB0aW1lZCBvdXQnLCAnVGltZW91dEVycm9yJykpCiAgICAubW9ja1JlamVjdGVkVmFsdWVPbmNlKG5ldyBET01FeGNlcHRpb24oJ1JlcXVlc3QgdGltZWQgb3V0JywgJ1RpbWVvdXRFcnJvcicpKQogICAgLm1vY2tSZWplY3RlZFZhbHVlT25jZShuZXcgRE9NRXhjZXB0aW9uKCdSZXF1ZXN0IHRpbWVkIG91dCcsICdUaW1lb3V0RXJyb3InKSkKICAgIC5tb2NrUmVqZWN0ZWRWYWx1ZU9uY2UobmV3IERPTUV4Y2VwdGlvbignUHJvYmUgdGltZWQgb3V0JywgJ1RpbWVvdXRFcnJvcicpKQogICAgLm1vY2tJbXBsZW1lbnRhdGlvbigoKSA9PiBuZXcgUmVzcG9uc2UoSlNPTi5zdHJpbmdpZnkoeyBhcnRpY2xlczogW10gfSkpKTsKICBjb25zdCBmZXRjaE1vY2sgPSB2aS5mbigodXJsOiBzdHJpbmcpID0+IHVybC5zdGFydHNXaXRoKCdodHRwczovL2FwaS5nZGVsdHByb2plY3Qub3JnLycpCiAgICA/IHNpbXVsYXRlZEdkZWx0KCkKICAgIDogbmV3IFJlc3BvbnNlKHJzcykpOwogIHZpLnN0dWJHbG9iYWwoJ2ZldGNoJywgZmV0Y2hNb2NrKTsKICBjb25zdCB3YXJuID0gdmkuc3B5T24oY29uc29sZSwgJ3dhcm4nKS5tb2NrSW1wbGVtZW50YXRpb24oKCkgPT4ge30pOwogIHRyeSB7CiAgICBmb3IgKGxldCBpID0gMDsgaSA8IDM7IGkrKykgewogICAgICB2aS5zZXRTeXN0ZW1UaW1lKHN0YXJ0ICsgNl8wMDAgKiBpKTsKICAgICAgZXhwZWN0KGF3YWl0IGZldGNoTmV3cygnbXVzaycsICdFbG9uIE11c2snKSkudG9NYXRjaE9iamVjdCh7CiAgICAgICAgc291cmNlc09rOiAxLCBzb3VyY2VzRGVmZXJyZWQ6IDAsIGVycm9yczogWydnZGVsdDogUmVxdWVzdCB0aW1lZCBvdXQnXSwKICAgICAgfSk7CiAgICB9CiAgICB2aS5zZXRTeXN0ZW1UaW1lKHN0YXJ0ICsgMzEyXzAwMCAtIDEpOwogICAgY29uc3QgZGVmZXJyZWQgPSBhd2FpdCBmZXRjaE5ld3MoJ211c2snLCAnRWxvbiBNdXNrJyk7CiAgICBleHBlY3QoZGVmZXJyZWQpLnRvTWF0Y2hPYmplY3QoeyBzb3VyY2VzT2s6IDEsIHNvdXJjZXNEZWZlcnJlZDogMSwgZXJyb3JzOiBbXSB9KTsKICAgIGV4cGVjdChkZWZlcnJlZC5hcnRpY2xlcykudG9IYXZlTGVuZ3RoKDIpOwogICAgZXhwZWN0KHNpbXVsYXRlZEdkZWx0KS50b0hhdmVCZWVuQ2FsbGVkVGltZXMoMyk7CgogICAgdmkuc2V0U3lzdGVtVGltZShzdGFydCArIDMxMl8wMDApOwogICAgZXhwZWN0KGF3YWl0IGZldGNoTmV3cygnbXVzaycsICdFbG9uIE11c2snKSkudG9NYXRjaE9iamVjdCh7IGVycm9yczogWydnZGVsdDogUHJvYmUgdGltZWQgb3V0J10gfSk7CiAgICBleHBlY3QoYXdhaXQgZmV0Y2hOZXdzKCdtdXNrJywgJ0Vsb24gTXVzaycpKS50b01hdGNoT2JqZWN0KHsgc291cmNlc09rOiAxLCBzb3VyY2VzRGVmZXJyZWQ6IDEsIGVycm9yczogW10gfSk7CiAgICB2aS5zZXRTeXN0ZW1UaW1lKHN0YXJ0ICsgNjEyXzAwMCk7CiAgICBleHBlY3QoYXdhaXQgZmV0Y2hOZXdzKCdtdXNrJywgJ0Vsb24gTXVzaycpKS50b01hdGNoT2JqZWN0KHsgc291cmNlc09rOiAyLCBzb3VyY2VzRGVmZXJyZWQ6IDAsIGVycm9yczogW10gfSk7CiAgICBleHBlY3Qoc2ltdWxhdGVkR2RlbHQpLnRvSGF2ZUJlZW5DYWxsZWRUaW1lcyg1KTsKICAgIGV4cGVjdChmZXRjaE1vY2subW9jay5jYWxscy5maWx0ZXIoKFt1cmxdKSA9PiB1cmwuc3RhcnRzV2l0aCgnaHR0cHM6Ly9uZXdzLmdvb2dsZS5jb20vJykpKS50b0hhdmVMZW5ndGgoNyk7CiAgfSBmaW5hbGx5IHsKICAgIHdhcm4ubW9ja1Jlc3RvcmUoKTsKICAgIHZpLnVzZVJlYWxUaW1lcnMoKTsKICB9Cn0pOwoKaXQoJ3JlcXVlc3RzIGEgdGFyZ2V0ZWQgVVRDIGRheSBhbmQgZmlsdGVycyBiZWZvcmUgZGVkdXBsaWNhdGluZyBwdWJsaXNoZXIgcmVzdWx0cycsIGFzeW5jICgpID0+IHsKICB2aS5yZXNldE1vZHVsZXMoKTsKICBjb25zdCB7IGZldGNoQXJ0aWNsZXNGb3I6IGZldGNoTmV3cyB9ID0gYXdhaXQgaW1wb3J0KCcuL25ld3MnKTsKICBjb25zdCB7IHBhcnNlUmVwbGF5V2luZG93IH0gPSBhd2FpdCBpbXBvcnQoJy4vcmVwbGF5V2luZG93Jyk7CiAgY29uc3Qgd2luZG93ID0gcGFyc2VSZXBsYXlXaW5kb3coJzIwMjYtMTItMDMnLCAnMjAyNi0xMi0wMycsIERhdGUuVVRDKDIwMjYsIDExLCA0LCAyMCkpITsKICBjb25zdCByc3NJdGVtID0gKGxpbms6IHN0cmluZywgZGF0ZTogc3RyaW5nKSA9PgogICAgYDxpdGVtPjx0aXRsZT5DbGltYXRlIGFydGljbGU8L3RpdGxlPjxsaW5rPmh0dHBzOi8vZXhhbXBsZS5jb20vJHtsaW5rfTwvbGluaz48cHViRGF0ZT4ke2RhdGV9PC9wdWJEYXRlPjwvaXRlbT5gOwogIGNvbnN0IGZlZWQgPSBgPHJzcz48Y2hhbm5lbD4KICAgICR7cnNzSXRlbSgnc2hhcmVkJywgJ0ZyaSwgMDQgRGVjIDIwMjYgMDA6MDA6MDAgR01UJyl9CiAgICAke3Jzc0l0ZW0oJ2xhc3Qtc2Vjb25kJywgJ1RodSwgMDMgRGVjIDIwMjYgMjM6NTk6NTkgR01UJyl9CiAgICAke3Jzc0l0ZW0oJ3Rvby1vbGQnLCAnV2VkLCAwMiBEZWMgMjAyNiAyMzo1OTo1OSBHTVQnKX0KICA8L2NoYW5uZWw+PC9yc3M+YDsKICBjb25zdCBmZXRjaE1vY2sgPSB2aS5mbigpCiAgICAubW9ja1Jlc29sdmVkVmFsdWVPbmNlKG5ldyBSZXNwb25zZShmZWVkKSkKICAgIC5tb2NrUmVzb2x2ZWRWYWx1ZU9uY2UoUmVzcG9uc2UuanNvbih7CiAgICAgIGFydGljbGVzOiBbeyB0aXRsZTogJ05ldyBHREVMVCByZXN1bHQnLCB1cmw6ICdodHRwczovL2V4YW1wbGUuY29tL3NoYXJlZCcsIHNlZW5kYXRlOiAnMjAyNjEyMDNUMDAwMDAwWicgfV0sCiAgICB9KSk7CiAgdmkuc3R1Ykdsb2JhbCgnZmV0Y2gnLCBmZXRjaE1vY2spOwogIGNvbnN0IG9ic2VydmUgPSB2aS5mbigpOwogIGNvbnN0IHBpbG90ID0gdmkuZm4oYXN5bmMgKCkgPT4gKHsKICAgIGFydGljbGVzOiBbeyB0aXRsZTogJ01lZGlhIENsb3VkIHNlZXMgdGhlIHNhbWUgVVJMJywgdXJsOiAnaHR0cHM6Ly9leGFtcGxlLmNvbS9zaGFyZWQnLAogICAgICBwdWJsaXNoZWRBdDogbmV3IERhdGUoJzIwMjYtMTItMDNUMDA6MDA6MDBaJykgfV0sCiAgICByZXF1ZXN0czogMSwgdHJ1bmNhdGVkOiB0cnVlLAogIH0pKTsKICBjb25zdCByZXN1bHQgPSBhd2FpdCBmZXRjaE5ld3MoJ211c2snLCAnRWxvbiBNdXNrJywgd2luZG93LCBwaWxvdCwgb2JzZXJ2ZSk7CiAgZXhwZWN0KG9ic2VydmUubW9jay5jYWxscy5tYXAoKFtvXSkgPT4gW28uc291cmNlLCBvLnN0YXR1cywgby50cnVuY2F0ZWQsIG8uYXJ0aWNsZXMubWFwKChhOiB7IHVybDogc3RyaW5nIH0pID0+IGEudXJsKV0pKS50b0VxdWFsKFsKICAgIFsnZ29vZ2xlJywgJ29rJywgZmFsc2UsIFsnaHR0cHM6Ly9leGFtcGxlLmNvbS9sYXN0LXNlY29uZCddXSwKICAgIFsnZ2RlbHQnLCAnb2snLCBmYWxzZSwgWydodHRwczovL2V4YW1wbGUuY29tL3NoYXJlZCddXSwKICAgIFsnbWVkaWEtY2xvdWQnLCAnb2snLCB0cnVlLCBbJ2h0dHBzOi8vZXhhbXBsZS5jb20vc2hhcmVkJ11dLAogIF0pOwogIGV4cGVjdChyZXN1bHQuYXJ0aWNsZXMubWFwKGEgPT4gYS51cmwpKS50b0VxdWFsKFsKICAgICdodHRwczovL2V4YW1wbGUuY29tL2xhc3Qtc2Vjb25kJywgJ2h0dHBzOi8vZXhhbXBsZS5jb20vc2hhcmVkJywKICBdKTsKICBjb25zdCBbZ29vZ2xlVXJsLCBnZGVsdFVybF0gPSBmZXRjaE1vY2subW9jay5jYWxscy5tYXAoKFt1cmxdKSA9PiBuZXcgVVJMKHVybCkpOwogIGV4cGVjdChnb29nbGVVcmw/LnNlYXJjaFBhcmFtcy5nZXQoJ3EnKSkudG9Db250YWluKCdhZnRlcjoyMDI2LTEyLTAyIGJlZm9yZToyMDI2LTEyLTA0Jyk7CiAgZXhwZWN0KGdkZWx0VXJsPy5zZWFyY2hQYXJhbXMuZ2V0KCdzdGFydGRhdGV0aW1lJykpLnRvQmUoJzIwMjYxMjAyMjM1OTU5Jyk7CiAgZXhwZWN0KGdkZWx0VXJsPy5zZWFyY2hQYXJhbXMuZ2V0KCdlbmRkYXRldGltZScpKS50b0JlKCcyMDI2MTIwNDAwMDAwMCcpOwogIGV4cGVjdChnZGVsdFVybD8uc2VhcmNoUGFyYW1zLmhhcygndGltZXNwYW4nKSkudG9CZShmYWxzZSk7Cn0pOwo=
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { parseGoogleNewsRss, parseGdelt, dedupeArticles, fetchArticlesFor } from '@/lib/ingest/news';
+
+const rss = `<?xml version="1.0"?><rss><channel>
+<item><title>Musk speaks on climate</title><link>https://example.com/a</link><pubDate>Tue, 09 Jun 2026 10:00:00 GMT</pubDate><source url="https://example.com">Example</source></item>
+<item><title>Second item</title><link>https://example.com/b</link><pubDate>Mon, 08 Jun 2026 10:00:00 GMT</pubDate></item>
+</channel></rss>`;
+
+describe('parseGoogleNewsRss', () => {
+  it('extracts title/url/date', () => {
+    const items = parseGoogleNewsRss(rss);
+    expect(items).toHaveLength(2);
+    expect(items[0]).toMatchObject({ title: 'Musk speaks on climate', url: 'https://example.com/a' });
+    expect(items[0]!.publishedAt.getUTCDate()).toBe(9);
+  });
+  it('reports malformed feeds instead of treating them as empty', () => {
+    expect(() => parseGoogleNewsRss('not xml at all')).toThrow();
+  });
+});
+
+describe('parseGdelt', () => {
+  it('maps articles', () => {
+    const json = { articles: [{ title: 'T', url: 'https://x.com/1', seendate: '20260609T100000Z' }] };
+    expect(parseGdelt(json)[0]).toMatchObject({ title: 'T', url: 'https://x.com/1' });
+  });
+});
+
+describe('dedupeArticles', () => {
+  it('drops duplicate URLs', () => {
+    const a = { title: 'a', url: 'https://x.com/1', publishedAt: new Date() };
+    expect(dedupeArticles([a, { ...a, title: 'b' }])).toHaveLength(1);
+  });
+});
+
+
+afterEach(() => vi.unstubAllGlobals());
+it('rejects invalid/missing dates rather than inventing fresh publication dates', () => {
+  expect(parseGoogleNewsRss('<rss><channel><item><title>T</title><link>https://example.com</link><pubDate>bad</pubDate></item></channel></rss>')).toEqual([]);
+  expect(parseGdelt({ articles: [{ title: 'T', url: 'https://example.com' }] })).toEqual([]);
+  expect(() => parseGdelt({ error: 'rate limited' })).toThrow();
+});
+it('keeps Google results when GDELT fails and exposes the failure', async () => {
+  const today = new Date().toUTCString();
+  const fetchMock = vi.fn().mockResolvedValueOnce(new Response(rss.replaceAll('Tue, 09 Jun 2026 10:00:00 GMT', today)))
+    .mockResolvedValueOnce(new Response('rate limited', { status: 429 }));
+  vi.stubGlobal('fetch', fetchMock);
+  const result = await fetchArticlesFor('musk', 'Elon Musk');
+  expect(result.articles).toHaveLength(1);
+  expect(result.sourcesOk).toBe(1);
+  expect(result.errors).toEqual(['gdelt: HTTP 429']);
+  expect(decodeURIComponent(fetchMock.mock.calls[0]![0])).toContain('when:14d');
+  expect(decodeURIComponent(fetchMock.mock.calls[1]![0])).toContain('private jet');
+});
+
+it('pauses only GDELT after three timeouts and probes again after cooldown', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  const start = Date.UTC(2026, 5, 9, 12);
+  vi.setSystemTime(start);
+  vi.resetModules();
+  const { fetchArticlesFor: fetchNews } = await import('./news');
+  const simulatedGdelt = vi.fn()
+    .mockRejectedValueOnce(new DOMException('Request timed out', 'TimeoutError'))
+    .mockRejectedValueOnce(new DOMException('Request timed out', 'TimeoutError'))
+    .mockRejectedValueOnce(new DOMException('Request timed out', 'TimeoutError'))
+    .mockRejectedValueOnce(new DOMException('Probe timed out', 'TimeoutError'))
+    .mockImplementation(() => new Response(JSON.stringify({ articles: [] })));
+  const fetchMock = vi.fn((url: string) => url.startsWith('https://api.gdeltproject.org/')
+    ? simulatedGdelt()
+    : new Response(rss));
+  vi.stubGlobal('fetch', fetchMock);
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  try {
+    for (let i = 0; i < 3; i++) {
+      vi.setSystemTime(start + 6_000 * i);
+      expect(await fetchNews('musk', 'Elon Musk')).toMatchObject({
+        sourcesOk: 1, sourcesDeferred: 0, errors: ['gdelt: Request timed out'],
+      });
+    }
+    vi.setSystemTime(start + 312_000 - 1);
+    const deferred = await fetchNews('musk', 'Elon Musk');
+    expect(deferred).toMatchObject({ sourcesOk: 1, sourcesDeferred: 1, errors: [] });
+    expect(deferred.articles).toHaveLength(2);
+    expect(simulatedGdelt).toHaveBeenCalledTimes(3);
+
+    vi.setSystemTime(start + 312_000);
+    expect(await fetchNews('musk', 'Elon Musk')).toMatchObject({ errors: ['gdelt: Probe timed out'] });
+    expect(await fetchNews('musk', 'Elon Musk')).toMatchObject({ sourcesOk: 1, sourcesDeferred: 1, errors: [] });
+    vi.setSystemTime(start + 612_000);
+    expect(await fetchNews('musk', 'Elon Musk')).toMatchObject({ sourcesOk: 2, sourcesDeferred: 0, errors: [] });
+    expect(simulatedGdelt).toHaveBeenCalledTimes(5);
+    expect(fetchMock.mock.calls.filter(([url]) => url.startsWith('https://news.google.com/'))).toHaveLength(7);
+  } finally {
+    warn.mockRestore();
+    vi.useRealTimers();
+  }
+});
+
+it('requests a targeted UTC day and filters before deduplicating publisher results', async () => {
+  vi.resetModules();
+  const { fetchArticlesFor: fetchNews } = await import('./news');
+  const { parseReplayWindow } = await import('./replayWindow');
+  const window = parseReplayWindow('2026-12-03', '2026-12-03', Date.UTC(2026, 11, 4, 20))!;
+  const rssItem = (link: string, date: string) =>
+    `<item><title>Climate article</title><link>https://example.com/${link}</link><pubDate>${date}</pubDate></item>`;
+  const feed = `<rss><channel>
+    ${rssItem('shared', 'Fri, 04 Dec 2026 00:00:00 GMT')}
+    ${rssItem('last-second', 'Thu, 03 Dec 2026 23:59:59 GMT')}
+    ${rssItem('too-old', 'Wed, 02 Dec 2026 23:59:59 GMT')}
+  </channel></rss>`;
+  const fetchMock = vi.fn()
+    .mockResolvedValueOnce(new Response(feed))
+    .mockResolvedValueOnce(Response.json({
+      articles: [{ title: 'New GDELT result', url: 'https://example.com/shared', seendate: '20261203T000000Z' }],
+    }));
+  vi.stubGlobal('fetch', fetchMock);
+  const observe = vi.fn();
+  const pilot = vi.fn(async () => ({
+    articles: [{ title: 'Media Cloud sees the same URL', url: 'https://example.com/shared',
+      publishedAt: new Date('2026-12-03T00:00:00Z') }],
+    requests: 1, truncated: true,
+  }));
+  const result = await fetchNews('musk', 'Elon Musk', window, pilot, observe);
+  expect(observe.mock.calls.map(([o]) => [o.source, o.status, o.truncated, o.articles.map((a: { url: string }) => a.url)])).toEqual([
+    ['google', 'ok', false, ['https://example.com/last-second']],
+    ['gdelt', 'ok', false, ['https://example.com/shared']],
+    ['media-cloud', 'ok', true, ['https://example.com/shared']],
+  ]);
+  expect(result.articles.map(a => a.url)).toEqual([
+    'https://example.com/last-second', 'https://example.com/shared',
+  ]);
+  const [googleUrl, gdeltUrl] = fetchMock.mock.calls.map(([url]) => new URL(url));
+  expect(googleUrl?.searchParams.get('q')).toContain('after:2026-12-02 before:2026-12-04');
+  expect(gdeltUrl?.searchParams.get('startdatetime')).toBe('20261202235959');
+  expect(gdeltUrl?.searchParams.get('enddatetime')).toBe('20261204000000');
+  expect(gdeltUrl?.searchParams.has('timespan')).toBe(false);
+});
