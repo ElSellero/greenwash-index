@@ -113,7 +113,18 @@ it('requests a targeted UTC day and filters before deduplicating publisher resul
       articles: [{ title: 'New GDELT result', url: 'https://example.com/shared', seendate: '20261203T000000Z' }],
     }));
   vi.stubGlobal('fetch', fetchMock);
-  const result = await fetchNews('musk', 'Elon Musk', window);
+  const observe = vi.fn();
+  const pilot = vi.fn(async () => ({
+    articles: [{ title: 'Media Cloud sees the same URL', url: 'https://example.com/shared',
+      publishedAt: new Date('2026-12-03T00:00:00Z') }],
+    requests: 1, truncated: true,
+  }));
+  const result = await fetchNews('musk', 'Elon Musk', window, pilot, observe);
+  expect(observe.mock.calls.map(([o]) => [o.source, o.status, o.truncated, o.articles.map((a: { url: string }) => a.url)])).toEqual([
+    ['google', 'ok', false, ['https://example.com/last-second']],
+    ['gdelt', 'ok', false, ['https://example.com/shared']],
+    ['media-cloud', 'ok', true, ['https://example.com/shared']],
+  ]);
   expect(result.articles.map(a => a.url)).toEqual([
     'https://example.com/last-second', 'https://example.com/shared',
   ]);
