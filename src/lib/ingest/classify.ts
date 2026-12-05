@@ -311,9 +311,12 @@ export const processNewsArticle = async (p: ScanPerson, article: Article): Promi
 /** Durable cursor and expiring singleton lease shared by daily and catch-up runs.
  * Additive, idempotent bootstrap also supports existing deployments without a migration runner.
  */
-export const runNewsScan = async (options: { lookbackDays?: number; replayWindow?: ReplayWindow; mediaCloudApiKey?: string; budgetMs?: number; cap?: number } = {}) => {
+export const runNewsScan = async (options: { lookbackDays?: number; replayWindow?: ReplayWindow; mediaCloudApiKey?: string; mediaCloudOnly?: boolean; budgetMs?: number; cap?: number } = {}) => {
   const mediaCloud = options.replayWindow && options.mediaCloudApiKey
     ? createMediaCloudPilot(options.mediaCloudApiKey) : undefined;
+  if (options.mediaCloudOnly && !mediaCloud) {
+    throw new Error('A Media Cloud-only scan requires a bounded replay and a key.');
+  }
   const budgetMs = options.budgetMs ?? 240_000;
   const deadline = Date.now() + budgetMs;
   const owner = randomUUID();
@@ -336,7 +339,9 @@ export const runNewsScan = async (options: { lookbackDays?: number; replayWindow
         await db.execute(sql`update news_scan_state set last_person_id = ${id}
           where id = 1 and lease_owner = ${owner}`);
       },
-      fetch: p => fetchArticlesFor(p.slug, p.name, options.replayWindow ?? options.lookbackDays ?? 14, mediaCloud),
+      fetch: p => options.mediaCloudOnly && options.replayWindow
+        ? fetchArticlesFor(p.slug, p.name, options.replayWindow, mediaCloud, undefined, { mediaCloudOnly: true })
+        : fetchArticlesFor(p.slug, p.name, options.replayWindow ?? options.lookbackDays ?? 14, mediaCloud),
       process: processNewsArticle,
     });
     const failed = result.storageErrors > 0 || (result.persons > 0 && result.sourcesOk === 0)
