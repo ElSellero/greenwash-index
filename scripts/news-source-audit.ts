@@ -1,1 +1,68 @@
-aW1wb3J0IHsgYXBwZW5kRmlsZSB9IGZyb20gJ25vZGU6ZnMvcHJvbWlzZXMnOwppbXBvcnQgeyBwYXJzZUFyZ3MgfSBmcm9tICdub2RlOnV0aWwnOwppbXBvcnQgcm9zdGVyIGZyb20gJy4uL2RhdGEvcGVyc29ucy5qc29uJzsKaW1wb3J0IHsgY2xhc3NpZnlBcnRpY2xlLCBoZWFkbGluZVN1cHBvcnRzQ2xhc3NpZmljYXRpb24sIHBhc3Nlc0d1YXJkcmFpbHMgfSBmcm9tICcuLi9zcmMvbGliL2luZ2VzdC9jbGFzc2lmeSc7CmltcG9ydCB7IGludGVyQ2FsbERlbGF5TXMgfSBmcm9tICcuLi9zcmMvbGliL2luZ2VzdC9sbG0nOwppbXBvcnQgeyBjcmVhdGVNZWRpYUNsb3VkUGlsb3QgfSBmcm9tICcuLi9zcmMvbGliL2luZ2VzdC9tZWRpYUNsb3VkJzsKaW1wb3J0IHsgZmV0Y2hBcnRpY2xlc0ZvciwgdHlwZSBOZXdzT2JzZXJ2YXRpb24gfSBmcm9tICcuLi9zcmMvbGliL2luZ2VzdC9uZXdzJzsKaW1wb3J0IHsgZXZhbHVhdGVOZXdzU291cmNlcyB9IGZyb20gJy4uL3NyYy9saWIvaW5nZXN0L25ld3NBdWRpdCc7CmltcG9ydCB7IHBhcnNlUmVwbGF5V2luZG93IH0gZnJvbSAnLi4vc3JjL2xpYi9pbmdlc3QvcmVwbGF5V2luZG93JzsKCmNvbnN0IG1haW4gPSBhc3luYyAoKSA9PiB7CiAgY29uc3QgeyB2YWx1ZXMgfSA9IHBhcnNlQXJncyh7IG9wdGlvbnM6IHsKICAgIGZyb206IHsgdHlwZTogJ3N0cmluZycgfSwgdGhyb3VnaDogeyB0eXBlOiAnc3RyaW5nJyB9LAogIH0gfSk7CiAgY29uc3Qgd2luZG93ID0gcGFyc2VSZXBsYXlXaW5kb3codmFsdWVzLmZyb20sIHZhbHVlcy50aHJvdWdoKTsKICBpZiAoIXdpbmRvdyB8fCB3aW5kb3cuZW5kRXhjbHVzaXZlTXMgLSB3aW5kb3cuc3RhcnRNcyA+IDcgKiA4Nl80MDBfMDAwKSB7CiAgICB0aHJvdyBuZXcgRXJyb3IoJ1Byb3ZpZGUgYSB3aW5kb3cgb2Ygb25lIHRvIHNldmVuIGNvbXBsZXRlZCBVVEMgZGF5cy4nKTsKICB9CiAgY29uc3Qga2V5ID0gcHJvY2Vzcy5lbnYuTUVESUFfQ0xPVURfQVBJX0tFWT8udHJpbSgpOwogIGlmICgha2V5IHx8ICFwcm9jZXNzLmVudi5HT09HTEVfR0VORVJBVElWRV9BSV9BUElfS0VZPy50cmltKCkpIHsKICAgIHRocm93IG5ldyBFcnJvcignVGhlIGF1ZGl0IHJlcXVpcmVzIE1FRElBX0NMT1VEX0FQSV9LRVkgYW5kIEdPT0dMRV9HRU5FUkFUSVZFX0FJX0FQSV9LRVkuJyk7CiAgfQoKICBjb25zdCBtZWRpYUNsb3VkID0gY3JlYXRlTWVkaWFDbG91ZFBpbG90KGtleSk7CiAgY29uc3Qgc3ViamVjdHMgPSBbXTsKICBmb3IgKGNvbnN0IHsgc2x1ZywgbmFtZSB9IG9mIHJvc3RlcikgewogICAgY29uc3Qgb2JzZXJ2YXRpb25zOiBOZXdzT2JzZXJ2YXRpb25bXSA9IFtdOwogICAgYXdhaXQgZmV0Y2hBcnRpY2xlc0ZvcihzbHVnLCBuYW1lLCB3aW5kb3csIG1lZGlhQ2xvdWQsIG8gPT4gb2JzZXJ2YXRpb25zLnB1c2gobykpOwogICAgc3ViamVjdHMucHVzaCh7IG5hbWUsIG9ic2VydmF0aW9ucyB9KTsKICB9CgogIGNvbnN0IHJlc3VsdCA9IGF3YWl0IGV2YWx1YXRlTmV3c1NvdXJjZXMoc3ViamVjdHMsIGFzeW5jIChuYW1lLCBhcnRpY2xlKSA9PiB7CiAgICBjb25zdCBjID0gYXdhaXQgY2xhc3NpZnlBcnRpY2xlKG5hbWUsIGFydGljbGUsIEFib3J0U2lnbmFsLnRpbWVvdXQoMjVfMDAwKSk7CiAgICBjb25zdCBkZWxheSA9IGludGVyQ2FsbERlbGF5TXMoKTsKICAgIGlmIChkZWxheSkgYXdhaXQgbmV3IFByb21pc2UocmVzb2x2ZSA9PiBzZXRUaW1lb3V0KHJlc29sdmUsIGRlbGF5KSk7CiAgICByZXR1cm4gYyA/IHBhc3Nlc0d1YXJkcmFpbHMoYywgYXJ0aWNsZS51cmwpICYmIGhlYWRsaW5lU3VwcG9ydHNDbGFzc2lmaWNhdGlvbihjLCBhcnRpY2xlLnRpdGxlKSA6IG51bGw7CiAgfSwgNjApOwoKICBjb25zb2xlLmxvZygnW25ld3Mtc291cmNlLWF1ZGl0XScsIEpTT04uc3RyaW5naWZ5KHsgZnJvbTogdmFsdWVzLmZyb20sIHRocm91Z2g6IHZhbHVlcy50aHJvdWdoLCAuLi5yZXN1bHQgfSkpOwogIGlmIChwcm9jZXNzLmVudi5HSVRIVUJfU1RFUF9TVU1NQVJZKSB7CiAgICBjb25zdCBsaW5lcyA9IFsKICAgICAgYCMjIE5ld3Mgc291cmNlIGF1ZGl0OiAke3ZhbHVlcy5mcm9tfSB0byAke3ZhbHVlcy50aHJvdWdofSAoVVRDKWAsCiAgICAgIGAke3Jlc3VsdC5zdWJqZWN0c30gc3ViamVjdHM7ICR7cmVzdWx0LnNhbXBsZWR9IG9mICR7cmVzdWx0LmNhbmRpZGF0ZXN9IG1hdGNoZWQgY2FuZGlkYXRlIGdyb3VwcyByZXZpZXdlZDsgJHtyZXN1bHQuY2xhc3NpZmljYXRpb25FcnJvcnN9IGNsYXNzaWZpY2F0aW9uIGVycm9ycy5gLAogICAgICAnJywKICAgICAgJ3wgU291cmNlIHwgT0sgfCBFcnJvcnMgfCBEZWZlcnJlZCB8IEVtcHR5IHwgQ2FwcGVkIHwgQ2FuZGlkYXRlcyB8IFJldmlld2VkIHwgUmVsZXZhbnQgfCcsCiAgICAgICd8IC0tLSB8IC0tLTogfCAtLS06IHwgLS0tOiB8IC0tLTogfCAtLS06IHwgLS0tOiB8IC0tLTogfCAtLS06IHwnLAogICAgICAuLi5PYmplY3QuZW50cmllcyhyZXN1bHQuc291cmNlcykubWFwKChbc291cmNlLCBzXSkgPT4KICAgICAgICBgfCAke3NvdXJjZX0gfCAke3Mub2t9IHwgJHtzLmVycm9yc30gfCAke3MuZGVmZXJyZWR9IHwgJHtzLmVtcHR5fSB8ICR7cy50cnVuY2F0ZWR9IHwgJHtzLmNhbmRpZGF0ZXN9IHwgJHtzLnNhbXBsZWR9IHwgJHtzLnJlbGV2YW50fSB8YCksCiAgICAgICcnLAogICAgICAnfCBNZWRpYSBDbG91ZCBjb21wYXJlZCB3aXRoIHwgQ29tcGFyYWJsZSBzdWJqZWN0cyB8IFVubWF0Y2hlZCBjYW5kaWRhdGVzIHwgUmV2aWV3ZWQgdW5tYXRjaGVkIHwgUmVsZXZhbnQgdW5tYXRjaGVkIHwnLAogICAgICAnfCAtLS0gfCAtLS06IHwgLS0tOiB8IC0tLTogfCAtLS06IHwnLAogICAgICAuLi5PYmplY3QuZW50cmllcyhyZXN1bHQuY29tcGFyaXNvbnMpLm1hcCgoW3BhaXIsIGNdKSA9PgogICAgICAgIGB8ICR7cGFpciA9PT0gJ3ZzR29vZ2xlJyA/ICdHb29nbGUgTmV3cycgOiAnR0RFTFQnfSB8ICR7Yy5jb21wYXJhYmxlU3ViamVjdHN9IHwgJHtjLmNhbmRpZGF0ZXNOb3RNYXRjaGVkfSB8ICR7Yy5zYW1wbGVkTm90TWF0Y2hlZH0gfCAke2MucmVsZXZhbnROb3RNYXRjaGVkfSB8YCksCiAgICAgICcnLAogICAgICAnVW5tYXRjaGVkIGNvdW50cyBhcmUgZXN0aW1hdGVzLCBub3QgdmVyaWZpZWQgbmV3IGV2ZW50cy4gQSBjb21wYXJpc29uIGV4Y2x1ZGVzIHN1YmplY3RzIHdpdGgga25vd24gY2FwcywgZXJyb3JzIG9yIGRlZmVycmFscyBvbiBlaXRoZXIgc2lkZS4nLAogICAgICAnVGhpcyBydW4gbmVpdGhlciByZWFkcyBub3Igd3JpdGVzIHRoZSBwcm9kdWN0aW9uIGRhdGFiYXNlLCB0aGUgcmVwbGF5IGN1cnNvciwgb3IgdGhlIHNlZW4tYXJ0aWNsZSBjYWNoZS4nLAogICAgXTsKICAgIGF3YWl0IGFwcGVuZEZpbGUocHJvY2Vzcy5lbnYuR0lUSFVCX1NURVBfU1VNTUFSWSwgbGluZXMuam9pbignXG4nKSArICdcbicpOwogIH0KICBpZiAoIXJlc3VsdC5zb3VyY2VzWydtZWRpYS1jbG91ZCddLm9rIHx8IChyZXN1bHQuc2FtcGxlZCA+IDAgJiYgcmVzdWx0LnNhbXBsZWQgPT09IHJlc3VsdC5jbGFzc2lmaWNhdGlvbkVycm9ycykpIHsKICAgIHByb2Nlc3MuZXhpdENvZGUgPSAxOwogIH0KfTsKCm1haW4oKS5jYXRjaChlcnJvciA9PiB7CiAgY29uc29sZS5lcnJvcihlcnJvciBpbnN0YW5jZW9mIEVycm9yID8gZXJyb3IubWVzc2FnZSA6ICdOZXdzIHNvdXJjZSBhdWRpdCBhYm9ydGVkJyk7CiAgcHJvY2Vzcy5leGl0Q29kZSA9IDE7Cn0pOwo=
+import { appendFile } from 'node:fs/promises';
+import { parseArgs } from 'node:util';
+import roster from '../data/persons.json';
+import { classifyArticle, headlineSupportsClassification, passesGuardrails } from '../src/lib/ingest/classify';
+import { interCallDelayMs } from '../src/lib/ingest/llm';
+import { createMediaCloudPilot } from '../src/lib/ingest/mediaCloud';
+import { fetchArticlesFor, type NewsObservation } from '../src/lib/ingest/news';
+import { evaluateNewsSources } from '../src/lib/ingest/newsAudit';
+import { parseReplayWindow } from '../src/lib/ingest/replayWindow';
+
+const main = async () => {
+  const { values } = parseArgs({ options: {
+    from: { type: 'string' }, through: { type: 'string' },
+  } });
+  const window = parseReplayWindow(values.from, values.through);
+  if (!window || window.endExclusiveMs - window.startMs > 7 * 86_400_000) {
+    throw new Error('Provide a window of one to seven completed UTC days.');
+  }
+  const key = process.env.MEDIA_CLOUD_API_KEY?.trim();
+  if (!key || !process.env.GOOGLE_GENERATIVE_AI_API_KEY?.trim()) {
+    throw new Error('The audit requires MEDIA_CLOUD_API_KEY and GOOGLE_GENERATIVE_AI_API_KEY.');
+  }
+
+  const mediaCloud = createMediaCloudPilot(key);
+  const subjects = [];
+  for (const { slug, name } of roster) {
+    const observations: NewsObservation[] = [];
+    await fetchArticlesFor(slug, name, window, mediaCloud, o => observations.push(o));
+    subjects.push({ name, observations });
+  }
+
+  const result = await evaluateNewsSources(subjects, async (name, article) => {
+    const c = await classifyArticle(name, article, AbortSignal.timeout(25_000));
+    const delay = interCallDelayMs();
+    if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+    return c ? passesGuardrails(c, article.url) && headlineSupportsClassification(c, article.title) : null;
+  }, 60);
+
+  console.log('[news-source-audit]', JSON.stringify({ from: values.from, through: values.through, ...result }));
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const lines = [
+      `## News source audit: ${values.from} to ${values.through} (UTC)`,
+      `${result.subjects} subjects; ${result.sampled} of ${result.candidates} matched candidate groups reviewed; ${result.classificationErrors} classification errors.`,
+      '',
+      '| Source | OK | Errors | Deferred | Empty | Capped | Candidates | Reviewed | Relevant |',
+      '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+      ...Object.entries(result.sources).map(([source, s]) =>
+        `| ${source} | ${s.ok} | ${s.errors} | ${s.deferred} | ${s.empty} | ${s.truncated} | ${s.candidates} | ${s.sampled} | ${s.relevant} |`),
+      '',
+      '| Media Cloud compared with | Comparable subjects | Unmatched candidates | Reviewed unmatched | Relevant unmatched |',
+      '| --- | ---: | ---: | ---: | ---: |',
+      ...Object.entries(result.comparisons).map(([pair, c]) =>
+        `| ${pair === 'vsGoogle' ? 'Google News' : 'GDELT'} | ${c.comparableSubjects} | ${c.candidatesNotMatched} | ${c.sampledNotMatched} | ${c.relevantNotMatched} |`),
+      '',
+      'Unmatched counts are estimates, not verified new events. A comparison excludes subjects with known caps, errors or deferrals on either side.',
+      'This run neither reads nor writes the production database, the replay cursor, or the seen-article cache.',
+    ];
+    await appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
+  }
+  if (!result.sources['media-cloud'].ok || (result.sampled > 0 && result.sampled === result.classificationErrors)) {
+    process.exitCode = 1;
+  }
+};
+
+main().catch(error => {
+  console.error(error instanceof Error ? error.message : 'News source audit aborted');
+  process.exitCode = 1;
+});
