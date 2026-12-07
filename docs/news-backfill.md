@@ -45,3 +45,26 @@ attempts; a failed supplement warns without retrying a successful primary run.
 Its separate scan summary is the evidence of what actually ran and wrote, not
 the overall workflow color. Set Actions variable `NEWS_MEDIA_CLOUD_DAILY` to
 `off` to disable the supplement without changing the existing backfill.
+
+## Independent recovery trigger
+
+Vercel calls the private watchdog twice a day (11:00 and 17:00 UTC). GitHub
+Actions remains scheduled for 11:17 Europe/Berlin; the Vercel calls are backup
+checks, not a second promise of minute-precision execution. The watchdog uses
+Actions metadata to check the two most recent completed UTC publication days.
+It skips any ongoing or pending Backfill. If missing, it requests one bounded
+recovery per tick. The `recovery_date` input pins the date before the GitHub
+runner starts; it enables Media Cloud alongside the regular sources. Existing
+scan leases and deduplication apply. A successful attempt is not proof of
+complete provider or classifier coverage. Check the backfill scan summary.
+
+Activation in the existing **Greenwash Index** Vercel project: set or retain a
+strong `CRON_SECRET` and set `GREENWASH_BACKFILL_DISPATCH_TOKEN` in Production.
+Vercel automatically uses `CRON_SECRET` for every cron request. Keep it
+consistent with `INGEST_SECRET`, which protects the two existing cron routes.
+Use a fine-grained GitHub token owned by ElSellero, restricted to
+`greenwash-index` with repository Actions read/write and no additional write
+permissions. Redeploy after setting environment variables. An unauthenticated
+watchdog returns 401; without a token an authenticated watchdog is inert.
+Do not place either value in code, logs, or chat. Remove the dispatch token
+and redeploy to stop the backup without changing the native schedule.
