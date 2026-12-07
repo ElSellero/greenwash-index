@@ -21,7 +21,7 @@ describe('backfill watchdog', () => {
     const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValueOnce(runs([]))
       .mockResolvedValueOnce(dispatch());
     await expect(check(fetch)).resolves.toEqual({ status: 'dispatched', date: '2026-12-06' });
-    expect(JSON.parse(String(fetch.mock.calls[1][1]?.body))).toEqual({
+    expect(JSON.parse(String(fetch.mock.calls[1]?.[1]?.body))).toEqual({
       ref: 'main', inputs: { recovery_date: '2026-12-06' },
     });
   });
